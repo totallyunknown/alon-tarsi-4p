@@ -1,0 +1,80 @@
+\section{The residue at order \texorpdfstring{$4p$}{4p}}\label{sec:factorisation}
+
+In this section $p \ge 7$, $d = 4$, $s = n = 4p$, $H = H_{4p}$, and $\mathsf T$, $\mathsf U = \{1,2,3\}^2$ and $\mathcal F_G$ are as in
+Section~\ref{subsec:double-star}; there are nine phases. By Theorem~\ref{thm:product}, $H = 2304\, \mathcal P_{(1,2,3,4)}(A)$ has weight $10b$,
+one more unit of $b$ than the nine phases need. One derivation on the normalised seeds shows that $\mathcal F_G$ does not depend on the
+seeds for every $G$ in the lowering kernel, and at the trivial seeds the forms of weight $9b$ become a single coefficient of a $4 \times 4$
+determinant.
+
+\subsection{A derivation on normalised seeds}\label{subsec:derivation}
+
+Treat the moments $z_{e,j} = X_j(B_e)$, $1 \le j \le b$, of the normalised seeds as independent variables, so that each $B_e(k)$ is an affine
+linear polynomial in them, and let $\mathcal E$ be the derivation of the polynomial ring in the $z_{e,j}$ with
+\[
+  \mathcal E\, z_{e,j} = z_{e,j+1} - z_{e,1} z_{e,j} \qquad (1 \le j \le b), \qquad z_{e,p} = z_{e,1} .
+\]
+Since $\sum_k k^{j+1} B_e(k) = X_j(k B_e)$ and $k^p = k$, this means $\mathcal E\, B_e(k) = (k - z_{e,1})\, B_e(k)$ for $k \in \F_p$, as an identity of
+polynomials; on the points of $\F_p$ the relations $z^p = z$ would make the derivation ill defined. With
+$T = X_1\, \partial_{X_b}$ as in Section~\ref{subsec:product}, $R + T$ is the derivation $\sum_j j\, x_j \partial_{x_j}$ in the seed coordinates.
+
+\begin{lemma}\label{lem:derivation}
+For every form $G$ of degree $4p$ in the moments, $\mathcal E\, \mathcal F_G = \mathcal F_{(R+T) G}$.
+\end{lemma}
+
+\begin{proof}
+Fix the phases $r$ and extend $\mathcal E$ to the scalars by $\mathcal E\, y_e = (r_e + z_{e,1})\, y_e$. On the components
+$c(k) = y_e B_e(k - r_e)$ of the seed $y_e \delta_{r_e} B_e$ this gives $\mathcal E\, c(k) = k\, c(k)$. Since the product in $\mathsf A$ adds the
+indices, $\mathcal E$ multiplies the $k$-th component of $\det_{\mathsf A}(y_e \delta_{r_e} B_e)$ by $k$ as well. It therefore acts on the
+moments of this seed by $X_i \mapsto X_{i+1}$, with $X_p = X_1$, which is the action of $R + T$ on $G$. The part
+$\sum_e (r_e + z_{e,1})\, y_e \partial_{y_e}$ of the extended derivation multiplies the coefficient of $\prod_e y_e^p$ by a multiple of $p$.
+Hence $[y^p]$ commutes with $\mathcal E$, and the sum over $r$ gives the lemma.
+\end{proof}
+
+Let $\mathcal K_4$ be the lowering kernel of Section~\ref{subsec:kernel} for $d = 4$; it contains $H$, and by
+Theorem~\ref{thm:basis} it is spanned by the forms $\mathcal P_l(A)$. Its elements have weights at most $10b$, and $H$ spans its part of
+weight $10b$; by Lemma~\ref{lem:stable} it is stable under $R$ and $T$.
+
+\begin{proposition}\label{prop:independent}
+For every $G \in \mathcal K_4$ the value $\mathcal F_G((B_e))$ does not depend on the normalised seeds, and it vanishes unless $G$ has a
+component of weight $9b$ or $10b$. Moreover $D_{4p}/p^{17} = -\mathcal F_H((\delta_0))$ in $\F_p$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal W$ be the space of the polynomials $\mathcal F_G$, $G \in \mathcal K_4$, in the $z_{e,j}$. By Lemma~\ref{lem:stable},
+$(R + T) \mathcal K_4 \subset \mathcal K_4$, so $\mathcal E\, \mathcal W \subset \mathcal W$ by Lemma~\ref{lem:derivation}. The elements of
+$\mathcal K_4$ have weights at most $10b$, so by Lemma~\ref{lem:phase-weights} the monomials of every element of $\mathcal W$ have weight at
+most $b$, hence degree at most $b$. Suppose some element of $\mathcal W$ involves the coordinates of a position $e$, let $m$ be the largest
+total degree in $z_{e,1}, \dots, z_{e,b}$ that occurs in $\mathcal W$, so $1 \le m \le b$, and let $W_m \ne 0$ be the part of this degree of
+an element $W \in \mathcal W$. The only part of $\mathcal E$ that raises the degree in these variables is
+$-z_{e,1} \sum_j z_{e,j}\, \partial_{z_{e,j}}$, which multiplies $W_m$ by $-m\, z_{e,1}$. So $\mathcal E W \in \mathcal W$ has the part
+$-m\, z_{e,1} W_m \ne 0$ of degree $m + 1$, as $0 < m < p$, a contradiction. Hence every $\mathcal F_G$ is constant. Each weight component of
+$G$ lies in $\mathcal K_4$, and for $G$ of weight $w$ the constant has weight $0 = w - mb$ with $m \ge 9$ by Lemma~\ref{lem:phase-weights};
+so it vanishes unless $w \in \{9b, 10b\}$. Theorem~\ref{thm:double-star} with $\sum_{a \in \mathcal B} w(a) = 1$ gives the last statement.
+\end{proof}
+
+\subsection{The trivial seeds}\label{subsec:descent}
+
+At the trivial seeds $B_e = \delta_0$ the phase sum is a single coefficient. Let $Y = (Y_e)$ be a $4 \times 4$ matrix of variables indexed by
+$\{0,1,2,3\}^2$, in the role of the scalars $y_e$ of Section~\ref{subsec:double-star}, let $r_e$, $e \in \mathsf U$, be further variables, the phases, with $r_e = 0$ for $e \in \mathsf T$, let
+$E(z) = \sum_{k=0}^b z^k/k!$,
+\[
+  f(t) = \det\bigl(Y_e\, E(t r_e)\bigr), \qquad X_j = j!\, [t^j] f(t) \quad (0 \le j \le b),
+\]
+and let $\mathcal R$ extract the coefficient of $\prod_{e \in \mathsf U} r_e^b$.
+
+\begin{lemma}\label{lem:trivial-seeds}
+Let $G \in \mathcal K_4$ have weight $9b$, and let $G^{\mathrm M}$ be its representative with all exponents less than $p$. Then
+\[
+  \mathcal F_G((\delta_0)) = -\Bigl[\prod_e Y_e^p\Bigr]\, \mathcal R\, G^{\mathrm M}(X_0, \dots, X_b) .
+\]
+\end{lemma}
+
+\begin{proof}
+For phases $r_e \in \F_p$ the moment vector of $\det_{\mathsf A}(Y_e \delta_{r_e})$ is $(X_j)_j$, because $\delta_r$ has the moment series
+$E(r u)$ modulo $u^p$. By Lemma~\ref{lem:representatives} the representative $G^{\mathrm M}$ may be used. As a polynomial in the phases,
+$G^{\mathrm M}(X)$ is homogeneous of degree $9b$, since $X_j$ has degree $j$. The sum over the nine phases keeps the monomials in which every
+phase has a positive exponent divisible by $b$, each with the factor $-1$; here every phase has the exponent $b$, and the factor is
+$(-1)^9 = -1$.
+\end{proof}
+
+Section~\ref{sec:colours} computes these coefficients through the four-colour sum and then the phase functional on all of $\mathcal K_4$.

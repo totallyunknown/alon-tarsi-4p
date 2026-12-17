@@ -1,0 +1,144 @@
+\section{Weighted coefficients and their common factor}\label{sec:gram}
+
+Throughout the paper a \emph{table} is a square matrix of nonnegative integers, and a table is \emph{regular} with border
+$s$ if all its row and column sums equal $s$. For an $n \times n$ table $T$ let $T! = \prod_{i,j} T_{ij}!$, and define the
+\emph{weighted coefficient}
+\[
+  G_s(T) = T!\, [Y^T] \det(Y)^s ,
+\]
+where $Y$ is an $n \times n$ matrix of indeterminates. It is zero unless $T$ is regular with border $s$, and
+$D_n = G_n(J_n)$ for the all-ones table $J_n$ of order $n$. The factorials make these numbers behave well under the
+elimination of one row and one column, which is the content of the next lemma. Since $\det(Y^{\mathsf T}) = \det(Y)$ and a
+permutation of the rows changes $\det(Y)^s$ by a sign, $G_s(T)$ is unchanged by transposition and changes at most by a sign
+under permutations of the rows or columns of $T$.
+
+\begin{lemma}\label{lem:transport}
+Let $T$ be a regular $n \times n$ table with border $s$ and $n \ge 2$, and write its first row as $(a, \gamma_2, \dots, \gamma_n)$, its first
+column as $(a, \beta_2, \dots, \beta_n)^{\mathsf T}$ and its lower right block as $C$. Then
+\[
+  G_s(T) = (-1)^{s - a}\, a!\, \beta!\, \gamma! \sum_{U} \frac{G_s(C + U)}{U!} ,
+\]
+where $U$ runs over the $(n-1) \times (n-1)$ tables with row sums $\beta_2, \dots, \beta_n$ and column sums
+$\gamma_2, \dots, \gamma_n$, and $\beta! = \prod_i \beta_i!$, $\gamma! = \prod_j \gamma_j!$.
+\end{lemma}
+
+Since $\beta!/U! = \prod_i \binom{\beta_i}{U_{i2}, \dots, U_{in}}$ is an integer, the right side is $a!\,\gamma!$ times an
+integer combination of weighted coefficients of order $n - 1$.
+
+\begin{proof}
+Write the generic matrix as $Y = \begin{pmatrix} x & c^{\mathsf T} \\ b & Y' \end{pmatrix}$. Over $\Q[Y][x^{-1}]$ the
+Schur complement gives $\det(Y) = x \det(Z)$ with $Z = Y' - b c^{\mathsf T}/x$, so $\det(Y)^s = x^s \det(Z)^s$. Expand
+$\det(Z)^s = \sum_E ([Z^E] \det(Z)^s)\, Z^E$ and each entry power
+\[
+  Z_{ij}^{E_{ij}} = \sum_{U_{ij} = 0}^{E_{ij}} \binom{E_{ij}}{U_{ij}}\, y_{ij}^{E_{ij} - U_{ij}}\, (-1)^{U_{ij}} b_i^{U_{ij}}
+  c_j^{U_{ij}} x^{-U_{ij}} .
+\]
+The monomial $Y^T$ arises exactly when $E = C + U$, the row sums of $U$ are the $\beta_i$, its column sums are the
+$\gamma_j$, and $|U| = s - a$; the last condition follows from the others, since $\sum_i \beta_i = s - a$ for a regular table. Hence
+\[
+  [Y^T] \det(Y)^s = (-1)^{s-a} \sum_U \prod_{i,j} \binom{C_{ij} + U_{ij}}{U_{ij}}\, [Z^{C + U}] \det(Z)^s .
+\]
+Multiplying by $T! = a!\, \beta!\, \gamma!\, C!$ and using $C! \prod_{i,j} \binom{C_{ij} + U_{ij}}{U_{ij}} = (C + U)!/U!$ gives
+the lemma.
+\end{proof}
+
+The lemma gives a lower bound for the $p$-adic valuation by induction on $n$. For a prime $p$ and $j \ge 1$ put
+\[
+  g_j(s) = \max\Bigl(0, \Bigl\lceil \frac{s - j(p-1)}{p} \Bigr\rceil\Bigr), \qquad B_n(s) = \sum_{j=1}^n g_j(s) .
+\]
+If $x_1, \dots, x_j$ are nonnegative integers with sum $s$, then
+$\sum_i v_p(x_i!) \ge \sum_i \lfloor x_i/p \rfloor \ge g_j(s)$, since $x_i \le p \lfloor x_i/p \rfloor + p - 1$. In words, a
+row of length $j$ and sum $s$ carries at least $g_j(s)$ factors $p$ in the product of the factorials of its entries.
+
+\begin{proposition}\label{prop:content}
+Let $p$ be a prime and $T$ an $n \times n$ table that is regular with border $s$. Then $p^{B_n(s)}$ divides $G_s(T)$. If
+some row or column of $T$ has entries $x_1, \dots, x_n$ with $\sum_i v_p(x_i!) > g_n(s)$, then $p^{B_n(s) + 1}$ divides
+$G_s(T)$.
+\end{proposition}
+
+\begin{proof}
+For $n = 1$ the table is $(s)$ and $G_s((s)) = s!$, which is divisible by $p^{g_1(s)}$. For $n \ge 2$, permute the rows and
+columns, and transpose if necessary, so that a row or column of largest valuation $\sum_i v_p(x_i!)$ becomes the first row.
+By Lemma~\ref{lem:transport}, $G_s(T)$ is $a!\,\gamma!$ times an integer combination of the numbers $G_s(C + U)$, which are
+weighted coefficients of regular tables of order $n - 1$ with border $s$. By induction they are divisible by
+$p^{B_{n-1}(s)}$, and $v_p(a!\,\gamma!) \ge g_n(s)$, with strict inequality in the second case.
+\end{proof}
+
+Proposition~\ref{prop:content} is the first term of the bound in \cite[Theorem~2.4]{AT1116}, which also contains the higher terms of
+Legendre's formula; for the borders $s < p^2$, in particular for all borders of this paper, the two bounds agree. The new point here is that
+the bound is attained (Theorem~\ref{thm:sharp}). For the borders $dp$ with $d < p$ the bound is the same for all orders $n \ge d$.
+
+\begin{corollary}\label{cor:content}
+Let $p$ be a prime, $1 \le d < p$, $q = \binom{d+1}{2}$ and $n \ge d$. Then $B_n(dp) = d + (d-1) + \cdots + 1 = q$, and $p^q$
+divides $G_{dp}(T)$ for every regular $n \times n$ table $T$ with border $dp$. If $n \ge d + 1$ and some entry of $T$ is at least
+$p$, then $p^{q+1}$ divides $G_{dp}(T)$. In particular $p^{10}$ divides $D_{4p}$ for $p \ge 5$.
+\end{corollary}
+
+\begin{proof}
+For $1 \le j \le d$ one has $(dp - j(p-1))/p = d - j + j/p$ with $0 < j/p < 1$, so $g_j(dp) = d + 1 - j$. For $j \ge d + 1$,
+$dp - j(p-1) \le d + 1 - p \le 0$, so $g_j(dp) = 0$. In particular $g_n(dp) = 0$ for $n \ge d + 1$, and an entry $x \ge p$ gives
+$v_p(x!) \ge 1$, so Proposition~\ref{prop:content} gives the extra factor. Finally $D_{4p} = G_{4p}(J_{4p})$.
+\end{proof}
+
+Section~\ref{subsec:sharp} shows that the bound of Proposition~\ref{prop:content} is attained for every border up to $p(p-1)$. The
+same bound holds in group rings.
+
+\begin{proposition}\label{prop:group-ring}
+Let $Y = (Y_{ij})$ be an $n \times n$ matrix of elements of a finite abelian group $\Gamma$ of exponent $p$, and $X_{ij} = Y_{ij} - 1$
+in the integral group ring $\Z[\Gamma]$. Then $\det(X)^s \in p^{B_n(s)}\, \Z[\Gamma]$ for every $s \ge 0$.
+\end{proposition}
+
+\begin{proof}
+The integer polynomial $(z - 1)^p - (z^p - 1)$ is $p$ times a polynomial that vanishes at $z = 1$, hence equal to $p (z-1) h(z)$ with
+$h \in \Z[z]$. For $Y \in \Gamma$ one has $Y^p = 1$, so $X = Y - 1$ satisfies $X^p = p X h(Y)$, and by induction
+$X^{1 + k(p-1)} \in p^k X\, \Z[\Gamma]$. Hence $X^a \in p^{\lfloor (a-1)/(p-1) \rfloor} \Z[\Gamma]$ for $a \ge 1$. By Legendre's formula
+$v_p(a!) = (a - \sigma_p(a))/(p-1) \le (a-1)/(p-1)$, with $\sigma_p$ the digit sum, so each monomial $X^M$ lies in $p^{v_p(M!)} \Z[\Gamma]$.
+The coefficient of $X^M$ in $\det(X)^s$ is the integer $G_s(M)/M!$, whose valuation is at least $B_n(s) - v_p(M!)$ by
+Proposition~\ref{prop:content}.
+\end{proof}
+
+The last general tool is the behaviour of top coefficients under linear changes of variables in characteristic $p$.
+
+\begin{lemma}\label{lem:top}
+Let $\mathbb K$ be a field of characteristic $p$, $b = p - 1$, and $R_{\mathbb K} = \mathbb K[z_1, \dots, z_n]/(z_1^p, \dots, z_n^p)$. A linear change of variables
+$z \mapsto Gz$ with $G \in \mathrm{GL}_n(\mathbb K)$ induces an automorphism of $R_{\mathbb K}$, and for every form $F$ of degree $nb$,
+$[z_1^b \cdots z_n^b]\, F(Gz) = \det(G)^b\, [z_1^b \cdots z_n^b]\, F(z)$.
+\end{lemma}
+
+\begin{proof}
+Since $(\sum_k g_{jk} z_k)^p = \sum_k g_{jk}^p z_k^p$, the change maps the ideal generated by the $z_j^p$ to itself. The part of degree $nb$ of
+$R_{\mathbb K}$ is spanned by $z_1^b \cdots z_n^b$, so the automorphism acts there by a scalar $\chi(G)$, and $\chi$ is multiplicative. A diagonal matrix
+acts by the product of its entries to the power $b$, and an elementary matrix $z_1 \mapsto z_1 + c z_2$ acts trivially, since
+$(z_1 + c z_2)^b z_2^b \equiv z_1^b z_2^b$. Hence $\chi(G) = \det(G)^b$.
+\end{proof}
+
+The block decomposition of Section~\ref{sec:filter} expands $\det(X)^{dp}$ along $p$ rows, and its coefficients are weighted
+coefficients of $p \times p$ tables with border $dp$. Among these, one table needs an extra factor that Proposition~\ref{prop:content}
+does not give.
+
+\begin{lemma}\label{lem:four-J}
+Let $d \ge 2$ be even, $p > d + 1$ a prime, $q = \binom{d+1}{2}$, and let $dJ_p$ be the $p \times p$ table with all entries $d$. Then
+$p^{q+1}$ divides $G_{dp}(dJ_p)$.
+\end{lemma}
+
+\begin{proof}
+Write $s = dp$ and $h(T) = G_s(T)/p^q$ for regular $p \times p$ tables $T$ with border $s$; these are integers by
+Corollary~\ref{cor:content}. Fix two columns $a \ne b$. Replacing column $a$ of the generic matrix $Y$ by
+$Y_{\cdot a} + t\, Y_{\cdot b}$ does not change $\det(Y)$, so in $\det(Y)^s$ after this substitution the coefficient of
+$t^p Y^L$ is zero for every table $L$. Take for $L$ the table with all entries of column $a$ equal to $d - 1$, all entries of
+column $b$ equal to $d + 1$, and all other entries $d$. Its row sums are $s$, and its columns $a$ and $b$ have sums $s - p$ and
+$s + p$. Collecting terms as in the proof of Lemma~\ref{lem:transport} gives
+\[
+  0 = \sum_{u} \prod_{i=1}^p \binom{L_{ia} + u_i}{u_i}\, [Y^{L_u}] \det(Y)^s ,
+\]
+where $u$ runs over the vectors in $\{0, \dots, d+1\}^p$ with $|u| = p$ and $L_u$ is $L$ with $u$ added to column $a$ and
+subtracted from column $b$. Each $L_u$ is regular with border $s$, and
+$L!\, \prod_i \binom{L_{ia} + u_i}{u_i} / L_u! = \prod_i \binom{L_{ib}}{u_i} = \prod_i \binom{d+1}{u_i}$. Multiplying by
+$L!$ and dividing by $p^q$ therefore gives
+\[
+  0 = \sum_u \prod_{i=1}^p \binom{d+1}{u_i}\, h(L_u) .
+\]
+A cyclic shift of the rows maps $u$ to a shifted vector and $L_u$ to a table with permuted rows; since $s$ is even, $h$ is
+unchanged. Every orbit of length $p$ contributes a multiple of $p$. The only fixed vector is $u = (1, \dots, 1)$, with
+weight $(d+1)^p \equiv d + 1 \pmod p$ and $L_u = dJ_p$. Hence $(d + 1)\, h(dJ_p) \equiv 0 \pmod p$, and $p > d + 1$ gives the lemma.
+\end{proof}

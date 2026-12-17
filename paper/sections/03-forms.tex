@@ -1,0 +1,709 @@
+\section{Cyclic determinant forms}\label{sec:gram-form}
+
+The weighted coefficients of circulant tables have generating functions that, normalised by the common factor of
+Proposition~\ref{prop:content}, are explicit products of forms of degree $p$ (Theorem~\ref{thm:product}), and the bound of
+Proposition~\ref{prop:content} is sharp (Theorem~\ref{thm:sharp}). Throughout, $p$ is an odd prime and $b = p - 1$.
+
+\subsection{Circulants and seeds}\label{subsec:seeds}
+
+Index the rows and columns of a $p \times p$ matrix by $\Z/p$. A \emph{seed} is a vector $x = (x_d)_{d \in \Z/p}$ with
+entries in some commutative ring, and $C(x)$ is the circulant matrix with $C(x)_{ij} = x_{j - i}$. It is convenient to
+identify a seed with the element $\sum_d x_d t^d$ of the group algebra over $\Z/p$; then $C(xy) = C(x) C(y)$. Write
+$\bar x = \sum_d x_d$ for the augmentation. Over $\F_p$ the group algebra is $\mathsf A = \F_p[t]/(t^p - 1) = \F_p[t]/((t-1)^p)$, a
+local ring whose units are the elements with $\bar x \ne 0$. Since the eigenvalues of $C(x)$ are the values of $x$ at the
+$p$-th roots of unity, which are all congruent to $\bar x$ modulo a prime above $p$,
+\begin{equation}\label{eq:circ-det}
+  \det C(x) \equiv \bar x^{\,p} \pmod p .
+\end{equation}
+More generally, for a $k \times k$ matrix $b$ over the group algebra, the block matrix $(C(b_{ij}))$ of order $kp$ has
+determinant congruent to $\overline{\det_{\mathsf A} b}^{\,p}$ modulo $p$, where $\det_{\mathsf A} b$ is the determinant over the
+commutative ring $\mathsf A$. Indeed, over $\Q(\zeta)$ with $\zeta$ a primitive $p$-th root of unity, the Fourier matrix diagonalises all
+circulants at once, so for integral seeds the block matrix is similar to the direct sum of the $k \times k$ matrices $b(\zeta^e)$,
+$e \in \Z/p$. Its determinant is therefore $\prod_e (\det b)(\zeta^e)$, an identity in $\Z[\zeta]$, and modulo the prime $(1 - \zeta)$
+above $p$ every factor is congruent to $(\det b)(1)$.
+
+For $0 \le s \le bp$ let $B(s) = B_p(s)$ be the exponent of Proposition~\ref{prop:content} for $p \times p$ tables. A \emph{profile} with
+border $s$ is a seed $m$ of nonnegative integers with $|m| = \sum_j m_j = s$. Then $C(m)$ is a regular table with border $s$, and
+$p^{B(s)}$ divides $G_s(C(m))$. Put $h_s(m) = G_s(C(m))/p^{B(s)} \bmod p$ and
+\[
+  H_s(x) = \sum_m h_s(m)\, \frac{x^m}{m!} \in R = \F_p[x_j : j \in \Z/p]/(x_j^p : j \in \Z/p) ,
+\]
+the sum over the profiles with border $s$ and all entries less than $p$; call $H_s$ the \emph{cyclic form} of border $s$. It is homogeneous
+of degree $s$, and it is invariant under translations and under the scalings $x_j \mapsto x_{rj}$, $r \in \F_p^\times$: a translation permutes the
+columns of $C(m)$ by a cyclic shift, an even permutation, and a scaling permutes the rows and the columns by the same permutation, so
+the two signs cancel. Since $g_p(s) = 0$ for $s \le bp$, a $p \times p$ table with
+border $s$ and an entry at least $p$ has $p^{B(s)+1} \mid G_s(T)$ by Proposition~\ref{prop:content}; in particular $h_s(m) = 0$ if an entry
+of $m$ is at least $p$. The main case is $s = dp$ with $1 \le d \le b$, where $B(dp) = q = \binom{d+1}{2}$ by Corollary~\ref{cor:content}.
+For $d = 4$ and $p \ge 7$ write $h = h_{4p}$ and $H = H_{4p}$; this is the form used in Sections~\ref{sec:factorisation} and~\ref{sec:colours}.
+
+\subsection{Covariance}\label{subsec:covariance}
+
+\begin{lemma}\label{lem:covariance}
+Let $u$ be a seed of independent variables and $xu$ the product in the group algebra. Then in $R[u]$
+\[
+  H_s(xu) = \bar u^{\,s}\, H_s(x) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Y$ and $L$ be $p \times p$ matrices of indeterminates, and let $E$ be a $p \times p$ table with all entries less than $p$.
+Expanding $(YL)^T = \prod_{i,k} (\sum_j Y_{ij} L_{jk})^{T_{ik}}$ by the multinomial theorem,
+\[
+  [Y^E] \det(YL)^s = \sum_T G_s(T) \sum_{n} \prod_{i,j,k} \frac{L_{jk}^{n_{ijk}}}{n_{ijk}!} ,
+\]
+where $T$ runs over the regular tables with border $s$ and $n$ over the arrays of nonnegative integers with
+$\sum_j n_{ijk} = T_{ik}$ and $\sum_k n_{ijk} = E_{ij}$. The denominators are units, since $n_{ijk} \le E_{ij} < p$. Divide by
+$p^{B(s)}$ and reduce modulo $p$. The tables $T$ with an entry at least $p$ disappear, and for
+the others the inner sum is $[Y^E] (YL)^T/T!$, with $T!$ a unit. Hence, with
+\[
+  \mathcal G(Z) = \sum_{T} \frac{G_s(T)}{p^{B(s)}}\, \frac{Z^T}{T!} \bmod p ,
+\]
+the sum over the regular tables $T$ with all entries less than $p$, one has
+$p^{-B(s)} [Y^E] \det(YL)^s \equiv [Y^E]\, \mathcal G(YL)$ for every such $E$. Since $\det(YL)^s = \det(L)^s \det(Y)^s$, it follows
+that $\mathcal G(YL) = \det(L)^s\, \mathcal G(Y)$ modulo the $p$-th powers of the entries of $Y$.
+
+Now let $L = C(l)$ be a circulant with a seed $l$ of variables, and let $S$ be the cyclic shift matrix. Since $G_s(T)$ is
+invariant under simultaneous permutations of rows and columns and $C(l)$ commutes with $S$, the polynomial $\mathcal G(Y C(l))$
+is invariant under $Y \mapsto S Y S^{-1}$. On invariant polynomials in the truncated ring, let $\Phi$ discard all monomials
+not fixed by the rotation and send the fixed monomial $\prod_{i,d} Y_{i,i+d}^{v_d}$ to $y^v$, in $\F_p[y]/(y_d^p)$. The map
+$\Phi$ is multiplicative, because pairs of monomials with a fixed product that are not both fixed form rotation orbits of
+length $p$. In $\mathcal G(YC(l))$ the nonfixed $T$ cancel in their orbits on every fixed monomial. For a fixed $T = C(v)$ one
+has $T! = (v!)^p \equiv v!$, and
+\[
+  \Phi\Bigl(\prod_i (Y C(l))_{i, i+d}\Bigr) = \sum_e y_e\, l_{d-e}^p ,
+\]
+since only the choices with a constant offset $e$ are fixed. By multiplicativity, $\Phi(\mathcal G(Y C(l))) = H_s(y\, l^{[p]})$,
+where $l^{[p]}$ is the seed with entries $l_d^p$. On the other side, $\Phi(\det(C(l))^s \mathcal G(Y)) = \bar l^{\,ps} H_s(y)$ by
+\eqref{eq:circ-det}. Since $\bar l^{\,p}$ is the augmentation of $l^{[p]}$ and the $l_d^p$ are algebraically independent, the
+lemma follows with $u = l^{[p]}$.
+\end{proof}
+
+\subsection{Moments and the lowering equations}\label{subsec:moments}
+
+The covariance is best expressed in moments. For a seed $x$ put
+\[
+  X_i = \sum_{j \in \F_p} j^i x_j \quad (0 \le i \le b), \qquad 0^0 = 1, \qquad Y_i = X_i / i! .
+\]
+The Vandermonde matrix $(j^i)$ is invertible over $\F_p$, so the $X_i$ are coordinates on the space of seeds, and since the
+change of coordinates is linear it preserves the ideal generated by the $p$-th powers. Give $X^\alpha = \prod_i X_i^{\alpha_i}$
+the \emph{weight} $\sum_i i \alpha_i$. A scaling $x_j \mapsto x_{rj}$ multiplies $X_i$ by $r^{-i}$, so by the scaling invariance
+of $H_s$ every weight occurring in $H_s$ is a multiple of $b$. For the product of two seeds,
+$\sum_n n^i (xu)_n = \sum_{j} \binom ij X_j U_{i-j}$ with the moments $U_k$ of $u$, so in the coordinates $Y_i$ and
+$U_k/k!$ the product of seeds is the product of truncated power series. Comparing in Lemma~\ref{lem:covariance} the terms
+linear in $U_k/k!$ at $U_0 = 1$ gives the \emph{lowering equations}
+\begin{equation}\label{eq:lowering}
+  D_k H_s = 0, \qquad D_k = \sum_{i=k}^{b} Y_{i-k}\, \partial_{Y_i}, \qquad 1 \le k \le b .
+\end{equation}
+Each weight component of $H_s$ satisfies \eqref{eq:lowering} separately, since $D_k$ lowers the weight by $k$.
+
+\begin{proposition}\label{prop:triangular}
+Let $1 \le d \le b$ and let $F$ be a nonzero form of degree $dp$ in the truncated ring
+$\F_p[Y_0, \dots, Y_b]/(Y_0^p, \dots, Y_b^p)$ with $D_k F = 0$ for $1 \le k \le b$. Then the lexicographically smallest monomial of $F$, in the order $Y_0, Y_1, \dots$, is of the
+form $Y_0^{p - l_0} Y_1^{p - l_1} \cdots Y_d^{p - l_d}$ with all $l_i \ge 1$ and $\sum_i l_i = p$. In particular the restriction to
+$Y_{d+1} = \cdots = Y_b = 0$ is injective on such forms.
+\end{proposition}
+
+\begin{proof}
+Work more generally with variables $Y_0, \dots, Y_{n-1}$, $n \le p$, truncated at exponent $p$, and the operators $D_k$ restricted
+to them. Write $F = \sum_a Y_0^a F_a$ with $F_a$ free of $Y_0$. The coefficient of $Y_0^{a+1}$ in $D_j F = 0$ gives, for $a < b$,
+\[
+  \partial_{Y_j} F_a = - \sum_{i > j} Y_{i-j}\, \partial_{Y_i} F_{a+1} .
+\]
+By descending induction on $a$ this shows $\partial_{Y_j} F_a = 0$ for all $j > n - p + a$: for $a = b$ there is nothing to
+prove, and on the right side $i > j > n - p + a$ forces $i > n - p + a + 1$. Since all exponents are less than $p$,
+$\partial_{Y_j} F_a = 0$ means that $F_a$ does not involve $Y_j$. For the smallest $a$ with $F_a \ne 0$, the coefficient of
+$Y_0^a$ in $D_j F = 0$ shows that $F_a$ satisfies the same equations in the variables $Y_1, Y_2, \dots$, shifted down by one, and $F_a$ involves at most $n - (p - a)$ of them, none if this number is not positive.
+
+Apply this repeatedly to the lexicographically smallest monomial $Y_0^{\alpha_0} Y_1^{\alpha_1} \cdots$ of $F$, starting with
+$n = p$: after the steps $0, \dots, i-1$ at most $p - \sum_{t < i} (p - \alpha_t)$ variables remain. Let $k$ be the last index
+with $\alpha_k > 0$. Then $\sum_{t < k} (p - \alpha_t) < p$, and every term $p - \alpha_t$ is positive, so
+\[
+  0 < \sum_{t \le k} (p - \alpha_t) = (k + 1)p - dp < 2p .
+\]
+Hence $k = d$ and $\sum_{t \le d} (p - \alpha_t) = p$, which is the first statement with $l_t = p - \alpha_t$. If $F$ vanishes
+at $Y_{d+1} = \cdots = Y_b = 0$, its smallest monomial cannot be of this form, so the restriction is injective.
+\end{proof}
+
+
+\begin{corollary}\label{cor:support}
+Let $F$ be as in Proposition~\ref{prop:triangular}. Then the restriction of $F$ to the seeds supported on any set $S \subset \F_p$ of $d + 1$
+elements is nonzero.
+\end{corollary}
+
+\begin{proof}
+On these seeds the moments $X_0, \dots, X_d$ are coordinates, by the Vandermonde matrix on $S$, and for $i > d$ the
+moment $X_i$ is a linear combination of $X_0, \dots, X_d$, so substituting it lowers the weight. Let $F_w$ be the component of $F$ of
+largest weight. It satisfies the lowering equations, so $F_w$ does not vanish at $X_{d+1} = \cdots = X_b = 0$ by
+Proposition~\ref{prop:triangular}, and this is the component of weight $w$ of the restriction; the reduction modulo the $p$-th
+powers preserves weights, and the other components of $F$ contribute only smaller weights.
+\end{proof}
+
+\subsection{Power series with nilpotent coefficients}\label{subsec:invariance}
+
+The product formula and the four colours of Section~\ref{sec:colours} rest on one property of the expression $A^b A'$. Write
+$\Delta(u) = \prod_{i<j} (u_j - u_i)$ for variables $u_1, \dots, u_k$. Let $I$ be
+an ideal of a commutative $\F_p$-algebra in which every element has vanishing $p$-th power (this does not mean $I^p = 0$), and let
+$A(u)$ be a polynomial with coefficients in $I$. Put $\mathcal N = A^b A'$, and for $n > 0$ with $p \nmid n$ let
+\[
+  P_n(A) = -\frac1n\, [u^{n-1}]\, A(u)^b A'(u), \qquad
+  \mathcal P_l(A) = \prod_{i=1}^k P_{ip - l_i}(A) \quad (1 \le l_i \le b)
+\]
+for $k \ge 1$ and $l = (l_1, \dots, l_k)$. For the moment series $A(u) = \sum_{i=0}^b X_i u^i/i! = \sum_i Y_i u^i$, in the truncated
+ring of the moments, the multinomial theorem gives $P_n(A) = \sum_\alpha \prod_i Y_i^{\alpha_i}/\alpha_i!$ over the exponent vectors
+with $|\alpha| = p$, all $\alpha_i < p$ and weight $n$, because the coefficient of $Y^\alpha$ in $A^b A'$ is
+$b!\, \sum_i i \alpha_i/\alpha!$ and $b! \equiv -1$. In particular $P_n(A)$ has degree $p$ and weight $n$.
+
+\begin{lemma}\label{lem:invariance}
+Let $k \ge 1$ and let $u = (u_1, \dots, u_k)$.
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta(u)^p$ divides $\prod_{i=1}^k \mathcal N(u_i)$, and also $A(u_i)^b C(u_i) \prod_{j \ne i} \mathcal N(u_j)$ for every polynomial $C$ with
+coefficients in the algebra.
+\item $[\prod_i u_i^{b - l_i}]\, \prod_i \mathcal N(u_i)/\Delta(u)^p = (\prod_i l_i)\, \mathcal P_l(A)$; in particular $\mathcal P_l$ is
+alternating in $l$. If $n_1, \dots, n_k > 0$ are prime to $p$ with $\sum_i \lfloor n_i/p \rfloor < \binom k2$, then
+$\prod_i P_{n_i}(A) = 0$.
+\item $\mathcal P_l(A)$ depends only on $A$ modulo $u^p$, among polynomials with coefficients in $I$.
+\item Let $\delta$ be a derivation of the algebra with $\delta I \subset I$ and $\delta A \equiv u^j A' \pmod{u^p}$ for some $j \ge 0$.
+Then $\delta\, \mathcal P_l(A)$ is obtained by replacing, in turn, each factor $P_n$ by $(n + 1 - j) P_{n+1-j}$ and adding; here a
+factor with $n + 1 - j \le 0$ or $p \mid n + 1 - j$ is replaced by zero.
+\item Let $\delta$ be a derivation of the algebra with $\delta I \subset I$ and $\delta A \equiv u^j A \pmod{u^p}$ for some $j \ge 0$.
+Then $\delta\, \mathcal P_l(A) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In two variables write $A(w) = A(v) + (w - v) E(v, w)$. Since $A(v)^p = 0$, $A(v)^b A(w)^b = (w - v)^b A(v)^b E^b$; moreover
+$A'(w) = E + (w - v) \partial_w E$ and $E^p = 0$, as the coefficients of $E$ lie in $I$. Hence $\mathcal N(v) \mathcal N(w)$ and $A(v)^b C(v) \mathcal N(w)$
+are divisible by $(w - v)^p$. Writing the coefficients in a basis of the algebra over $\F_p$, these divisibilities for all pairs
+combine to divisibility by $\Delta(u)^p$, because the $(u_j - u_i)^p$ are pairwise coprime in $\F_p[u]$.
+
+(b) Every term of $\Delta(u)^p = \Delta(u_1^p, \dots, u_k^p)$ has as exponents a permutation of $0, p, \dots, (k-1)p$. Extracting
+$\prod_i u_i^{n_i - 1}$ from $\prod_i \mathcal N(u_i) = \Delta(u)^p \cdot (\prod_i \mathcal N(u_i)/\Delta(u)^p)$ therefore gives zero when
+$\sum_i \lfloor n_i/p \rfloor < \binom k2$. For $n_i = ip - l_i$ a term with the exponent $(\sigma(i) - 1)p$ at $u_i$ contributes only if
+$\sigma(i) \le i$ for all $i$, so only the diagonal term contributes, with sign $+1$. Since $[u^{n-1}] \mathcal N = -n P_n$ and
+$-n_i \equiv l_i$, this gives the formula; the quotient is alternating, hence so is $\mathcal P_l$.
+
+(c) It suffices to change one coefficient of degree at least $p$ at a time. Let $A_s = A + s\, c\, u^m$ with $m \ge p$, $c \in I$ and a
+new variable $s$; the ideal $I[s]$ again consists of elements with vanishing $p$-th power. Then
+$\partial_s (A_s^b A_s') = \partial_u (A_s^b c u^m) = u^p\, \partial_u (A_s^b c u^{m-p})$. By (a), $A_s(u_i)^b c\, u_i^{m-p}
+\prod_{j \ne i} \mathcal N_s(u_j)$ is $\Delta(u)^p$ times a polynomial, and $\partial_{u_i} \Delta(u)^p = 0$, so $\partial_s \prod_i \mathcal N_s(u_i)$ is a
+sum of terms $u_i^p \Delta(u)^p G_i$. In the extraction of $\prod_i u_i^{n_i - 1}$ with $n_i = ip - l_i$, a term of $\Delta(u)^p$ with the exponent
+$(\sigma(i') - 1)p$ at $u_{i'}$, multiplied by $u_i^p$, would need $\sigma(i') + [i' = i] \le i'$ for all $i'$, which is impossible; so $\partial_s \mathcal P_l(A_s) = 0$. Since $c^p = 0$, the degree of
+$\mathcal P_l(A_s)$ in $s$ is less than $p$, so it is constant in $s$.
+
+(d) For a derivation $\delta$ and a polynomial expression $Q$ in the coefficients of $A$, $\delta Q(A)$ is the derivative at $s = 0$ of
+$Q(A + s\, \delta A)$. By (c), the derivative of the whole product $\mathcal P_l(A + s\, \delta A)$ at $s = 0$ does not change if $\delta A$
+is replaced by $u^j A'$; for a single factor this replacement is not allowed. For the variation $A + s u^j A'$ one has
+$\partial_s \mathcal N(A + s u^j A')|_{s=0} = \partial_u (u^j \mathcal N(A))$, so the derivative of the factor $P_n$ is
+$-[u^{n-j}]\, \mathcal N(A) = (n + 1 - j) P_{n+1-j}(A)$. If $p \mid n + 1 - j$, the coefficient $[u^{n-j}] \mathcal N(A)$ vanishes, because a
+monomial $\prod_i a_i^{\alpha_i}$ of the coefficients $a_i$ of $A$ occurs in $A^b A'$ at the exponent $\sum_i i \alpha_i - 1$ with the
+coefficient $b! \sum_i i\alpha_i/\alpha!$, and the monomials with some $\alpha_i \ge p$ vanish. The product rule gives the assertion.
+
+(e) As in (d), $\delta \mathcal P_l(A)$ is the derivative at $s = 0$ of $\mathcal P_l((1 + s u^j) A)$. Since $A^p = 0$,
+\[
+    \mathcal N\bigl((1 + s u^j) A\bigr) = (1 + s u^j)^b A^b \bigl(j s u^{j-1} A + (1 + s u^j) A'\bigr) = (1 + s^p u^{jp})\, \mathcal N(A) ,
+\]
+whose derivative in $s$ vanishes.
+\end{proof}
+
+\subsection{The lowering kernel}\label{subsec:kernel}
+
+For $1 \le d \le b$ let $\mathcal K_d$ be the space of forms of degree $dp$ in $\F_p[Y_0, \dots, Y_b]/(Y_0^p, \dots, Y_b^p)$ that satisfy
+the lowering equations \eqref{eq:lowering}. The forms $\mathcal P_l(A)$ of Lemma~\ref{lem:invariance} for the moment series $A$, with
+$k = d$ factors, describe it completely. The tool is an interpolation identity.
+
+\begin{lemma}\label{lem:interpolation}
+Let $1 \le d \le b$, $q = \binom{d+1}{2}$, let $f(z) = \sum_{j=0}^d x_j z^j$ with the variables of the truncated ring
+$\F_p[x_0, \dots, x_d]/(x_0^p, \dots, x_d^p)$, and let $\phi(x)$ be homogeneous of degree $b - d$. Then
+$\prod_{i=1}^d f(z_i)^b f'(z_i)/\Delta(z)^p$ is a polynomial in $z = (z_1, \dots, z_d)$, and
+\[
+  [x_0^b \cdots x_d^b]\, \phi(x)\, \frac{\prod_{i=1}^d f(z_i)^b f'(z_i)}{\Delta(z)^p}
+  = (-1)^q \Bigl(\prod_i z_i\Bigr)^{b-1} \Delta(v)\, \phi(e(v)), \qquad v_i = -1/z_i ,
+\]
+with $e(v) = (1, e_1(v), \dots, e_d(v))$ and the elementary symmetric polynomials $e_j$; both sides are polynomials in $z$.
+\end{lemma}
+
+\begin{proof}
+The quotient is a polynomial by Lemma~\ref{lem:invariance}(a) for $f$. Over the field $\F_p(z)$ change the coordinates $x_0, \dots, x_d$ to
+$a_0 = f(0)$ and $a_i = f(z_i)$, $1 \le i \le d$. The determinant of this change is $(\prod_i z_i)\, \Delta(z)$, and by Lemma~\ref{lem:top}
+the top coefficient in degree $(d+1)b$ is multiplied by its $b$-th power. The factors $f(z_i)^b = a_i^b$ saturate the variables
+$a_1, \dots, a_d$, so in the remaining factors one may put $a_1 = \cdots = a_d = 0$, that is $f(t) = a_0 \prod_i (1 + v_i t)$. Then
+$x_j = a_0 e_j(v)$, $\phi(x) = a_0^{b-d} \phi(e(v))$ and $z_i f'(z_i) = -a_0 \prod_{k \ne i} (1 - z_i/z_k)$, and
+$\prod_i \prod_{k \ne i} (1 - z_i/z_k) = (-1)^{\binom d2} \Delta(z)^2/(\prod_i z_i)^{d-1}$. Collecting the factors, with
+$\Delta(z) = \Delta(v) (\prod_i v_i)^{1-d}$ and $\prod_i z_i = (-1)^d/\prod_i v_i$, gives the identity. The right side is a polynomial,
+since $\Delta(v) \phi(e(v))$ has degree at most $b - 1$ in each $v_i$.
+\end{proof}
+
+\begin{theorem}\label{thm:basis}
+Let $1 \le d \le b$. The forms $\mathcal P_l(A)$ with $1 \le l_1 < \cdots < l_d \le b$ form a basis of $\mathcal K_d$, so
+$\dim \mathcal K_d = \binom{b}{d}$. The restriction to $Y_{d+1} = \cdots = Y_b = 0$ is an isomorphism from $\mathcal K_d$ onto the space of all
+forms of degree $dp$ in $Y_0, \dots, Y_d$ with exponents less than $p$.
+\end{theorem}
+
+\begin{proof}
+In the scaled moments $D_k A \equiv u^k A \pmod{u^p}$, so every $\mathcal P_l(A)$ lies in $\mathcal K_d$ by Lemma~\ref{lem:invariance}(e). By
+Proposition~\ref{prop:triangular} the restriction is injective on $\mathcal K_d$, and the target space has dimension $\binom bd$: the
+complementary exponents $b - \alpha_i$ of a monomial are $d + 1$ nonnegative integers with sum $(d+1)b - dp = b - d$. It remains to show
+that the restrictions of the $\binom bd$ forms $\mathcal P_l$ are linearly independent. The restriction of $A$ is
+$A_d(u) = \sum_{j=0}^d Y_j u^j$, and by Lemma~\ref{lem:invariance}(b) and Lemma~\ref{lem:interpolation} with $f = A_d$, for $\phi$ of
+degree $b - d$,
+\[
+  \Bigl(\prod_i l_i\Bigr) [Y^{b\mathbf 1}]\, \phi\, \mathcal P_l(A_d) = \Bigl[\prod_i u_i^{b - l_i}\Bigr]\, (-1)^q \Bigl(\prod_i u_i\Bigr)^{b-1}
+  \Delta(v)\, \phi(e(v))
+\]
+with $v_i = -1/u_i$, and this is $\pm\, [v_1^{l_1 - 1} \cdots v_d^{l_d - 1}]\, \Delta(v)\, \phi(e(v))$, so it is a coefficient of the
+alternating polynomial $\Delta(v)\, \phi(e(v))$.
+The map $\phi \mapsto \Delta(v) \phi(e(v))$ is injective, since $\phi$ is homogeneous and $e_1, \dots, e_d$ are algebraically
+independent, and it lands in the alternating polynomials with all exponents at most $b - 1$, a space of the same dimension $\binom bd$. Hence it is
+bijective, and the coefficients of the monomials $v^{l - \mathbf 1}$ with $0 \le l_1 - 1 < \cdots < l_d - 1 \le b - 1$ are independent linear
+forms in $\phi$. Hence the pairings with the $\mathcal P_l$ are independent.
+\end{proof}
+
+Since $\mathcal P_l$ is homogeneous of weight $\sum_i (ip - l_i) = pq - \sum_i l_i$ and $\sum_i l_i \ge q$ for distinct $l_i$, the
+elements of $\mathcal K_d$ have weights at most $qb$, and the forms of weight $qb$ are the multiples of $\mathcal P_{(1, \dots, d)}(A)$.
+
+\begin{corollary}\label{cor:top-coefficient}
+$[Y_0^d Y_1^b \cdots Y_d^b]\, \mathcal P_{(1, \dots, d)}(A) = (-1)^d/d!$, and the same holds for the coefficient of $X_0^d X_1^b \cdots X_d^b$.
+\end{corollary}
+
+\begin{proof}
+Take $\phi = Y_0^{b-d}$ and $l = (1, \dots, d)$ in the proof of Theorem~\ref{thm:basis}. Then $\phi(e(v)) = 1$, and the coefficient of
+$v_1^0 v_2^1 \cdots v_d^{d-1}$ in $\Delta(v) = \det(v_i^{j-1})$ is $1$. Keeping the signs, $(\prod_i u_i)^{b-1} \prod_i v_i^{i-1} = \prod_i (-1)^{i-1}
+u_i^{b-i}$, so $d!\, [Y^{b\mathbf 1}]\, Y_0^{b-d}\, \mathcal P_{(1,\dots,d)} = (-1)^{q + \binom d2} = (-1)^d$. Finally $X_i = i!\, Y_i$ and
+$\prod_i (i!)^b \equiv 1$.
+\end{proof}
+
+\subsection{Several blocks and long cycles}\label{subsec:several-blocks}
+
+The coefficients $h_s(m)$ are hard to compute directly. The next three subsections express $H_{dp}$ on the $d + 1$ consecutive
+seed positions $0, 1, \dots, d$ by an explicit formula. The first step compares block circulant tables of any size with the cyclic
+form. For $k \ge 1$ and a $k \times k$ matrix $m = (m_{uv})$ of seeds with nonnegative integer entries less than $p$, let
+$M(m) = (C(m_{uv}))_{u,v}$ be the block circulant table of order $kp$. If it is regular with border $s$, put
+$h_{s,k}(m) = G_s(M(m))/p^{B(s)} \bmod p$, and let
+\[
+  H_{s,k}(x) = \sum_m h_{s,k}(m)\, \frac{x^m}{m!}
+\]
+in the truncated ring of the seed variables $x_{uv, j}$, where $m! = \prod_{u,v,j} m_{uv,j}!$.
+
+\begin{lemma}\label{lem:several-blocks}
+For every $k \ge 1$ the numbers $G_s(M(m))$ are divisible by $p^{B(s)}$, and $H_{s,k}(x) = H_s(\det_{\mathsf A} x)$, where $x$ is the $k \times k$
+matrix of seeds and $\det_{\mathsf A} x$ its determinant over the group algebra.
+\end{lemma}
+
+\begin{proof}
+For $k = 1$ there is nothing to prove. For $k > 1$ let the generic matrix of order $kp$ consist of an upper part
+$X = [B \mid C_0]$ with $(k-1)p$ rows, $B$ square, and a lower part $Y$ with $p$ rows. As in the proof of
+Lemma~\ref{lem:covariance}, for every exponent table $E$ of $Y$ with entries less than $p$ the coefficient $[Y^E] \det(YL)^s$, now
+with the $kp \times p$ matrix $L = \binom{-B^{-1}C_0}{I_p}$, is $p^{B(s)}$ times $[Y^E] \mathcal G(YL)$ modulo $p^{B(s)+1}$. Since
+$\det\binom XY = \det(B) \det(YL)$ and $\det B$ is primitive, Gauss's lemma shows that $[Y^E] \det\binom XY^s$ is divisible by
+$p^{B(s)}$ as a polynomial in $X$, and modulo $p$ its quotient is $\det(B)^s\, [Y^E]\, \mathcal G(YL)$.
+
+Specialise the upper part to block circulants with seeds $x' = [b \mid c]$, without truncating, and let $\Delta = \det_{\mathsf A} b$. Then
+$\det B \equiv \bar\Delta^{\,p}$, and $L$ is a block column of circulants with seeds $l = \binom{-b^{-1}c}{1}$. Apply to the lower
+variables the map $\Phi$ of the proof of Lemma~\ref{lem:covariance}; as there, $\Phi(\mathcal G(YL)) = H_s(\sum_u y_u l_u^{[p]})$, where
+$y_u$ are the seeds of the lower block row. On the left side, after fixing a circulant exponent in the lower part, the
+simultaneous rotation of all rows and columns cancels every exponent of the upper part that is not block circulant, and a
+block circulant exponent $(C(m'_{uv}))$ becomes the monomial $x'^{\,p m'}$. Both sides are now functions of the $p$-th powers
+of the upper seed variables, and replacing these $p$-th powers by the variables themselves is an isomorphism of fields of
+rational functions. The right side becomes $\bar\Delta^{\,s} H_s(y\, l) = H_s(y\, \Delta\, l) = H_s(\det_{\mathsf A} \binom{x'}{y})$ by
+Lemma~\ref{lem:covariance}, since $\Delta l$ is the vector of cofactors of the last block row. This is a polynomial. Truncating the
+upper variables at exponent $p$ now gives $H_{s,k}$ on the left, because $M(m)! = (m!)^p \equiv m!$.
+\end{proof}
+
+\begin{corollary}\label{cor:long-cycles}
+Let $0 \le w \le b$, let $m = (m_0, \dots, m_w)$ have entries less than $p$ and sum $s$, let $n = p^r$ with $r \ge 1$, and let
+$C_n(m)$ be the cyclic $n \times n$ table with entries $m_j$ at the positions $(i, i+j)$, $0 \le j \le w$, and zeros elsewhere. Then
+$G_s(C_n(m))/p^{B(s)} \equiv h_s(m) \pmod p$, where $m$ is extended by zeros to a profile.
+\end{corollary}
+
+\begin{proof}
+For $r = 1$ this is the definition. For $r \ge 2$ put $c = p^{r-1}$ and write the indices as $i + ca$ with $0 \le i < c$ and
+$a \in \Z/p$. A step $j$ from $i$ leads to $i + j \bmod c$ and shifts the inner index by $\lfloor (i+j)/c \rfloor$; the steps
+$0, \dots, w$ stay distinct since $c \ge p > w$. Hence $C_n(m)$ is the block circulant table $M(m')$ with
+$m'_{i, i+j} = m_j\, t^{\lfloor (i+j)/c \rfloor}$, and by Lemma~\ref{lem:several-blocks} its normalised weighted coefficient is
+$(m!)^c$ times the coefficient of $\prod_{i,j} y_{ij}^{m_j}$ in $H_s(\det_{\mathsf A} Y)$, where $Y$ is the $c \times c$ matrix over $\mathsf A$ with the
+entries $y_{ij} t^{\lfloor (i+j)/c \rfloor}$ at the positions $(i, i+j \bmod c)$ and zeros elsewhere. A permutation with steps
+$j_i$ has total exponent $\sum_i \lfloor (i + j_i)/c \rfloor = \sum_i j_i / c$ at $t$, so $\det_{\mathsf A} Y$ is invariant under the cyclic
+shift of the row index of the $y_{ij}$. On invariant polynomials the map that discards the nonfixed monomials and sends
+$\prod_i y_{ij}$ to $x_j$ is multiplicative, since the orbits of nonfixed monomials have length a power of $p$. The fixed terms of
+$\det_{\mathsf A} Y$ are the $w+1$ constant steps, all with sign $+1$ because $c$ is odd; so the image of $\det_{\mathsf A} Y$ is the seed
+$\sum_j x_j t^j$. Hence the coefficient is $(m!)^{c-1} h_s(m) \equiv h_s(m)$, as $p - 1$ divides $c - 1$.
+\end{proof}
+
+\subsection{The norm reduction}\label{subsec:norm}
+
+In this subsection and the next, $s = dp$ with $1 \le d \le b$ and $q = \binom{d+1}{2}$. On the $d + 1$ consecutive positions
+$0, \dots, d$ the cyclic form $H_{dp}$ is obtained by reducing a single power modulo norm
+relations. For $x = (x_0, \dots, x_d)$ let $f_x(t) = \sum_{j=0}^d x_j t^j$ and define integral forms $\Psi_j$ of degree $p$ by
+\[
+  \prod_{\omega^p = 1} f_x(\omega t) = \sum_{j=0}^d \Psi_j(x)\, t^{pj} .
+\]
+The left side is the determinant of multiplication by $f_x(tu)$ on $\Z[x, t][u]/(u^p - 1)$, so the $\Psi_j$ have integer
+coefficients; modulo $p$ one has $\Psi_j \equiv x_j^p$ by \eqref{eq:circ-det}, and the coefficient of $x_j^p$ in $\Psi_j$ is $1$ because
+$p$ is odd. Every other monomial $x^a$ of $\Psi_j$ has $\sum_i i a_i = pj$ and $\sum_i i^2 a_i > p j^2$, so replacing $x_j^p$ by
+$x_j^p - \Psi_j$ repeatedly terminates. Reducing $(x_0 + \cdots + x_d)^s$ in this way gives an identity
+\begin{equation}\label{eq:norm-reduction}
+  (x_0 + \cdots + x_d)^s = B_0(x) + \sum_{j=0}^d \Psi_j(x)\, B_j^*(x)
+\end{equation}
+with integral forms $B_j^*$ of degree $s - p$ and $B_0 = \sum_m b_m x^m$ having all exponents less than $p$.
+
+The idea of the proof is to read the norm relations as sums over permutations of a $p$-fold cyclic covering of a long cycle; the
+shift by one step acts on them with orbits of full length.
+
+\begin{proposition}\label{prop:norm}
+For every $m = (m_0, \dots, m_d)$ with $|m| = s$ and all entries less than $p$, $p^q$ divides $b_m$ and
+$h_s(m) \equiv m!\, b_m/p^q \pmod p$.
+\end{proposition}
+
+\begin{proof}
+Let $n = p^q$, and let $Z_n(t)$ be the $n \times n$ matrix with the entry $x_{ij}\, t^{\lfloor (i+j)/n \rfloor}$ at the position
+$(i, i + j \bmod n)$, $0 \le i < n$, $0 \le j \le d$, and zeros elsewhere, with independent variables $x_{ij}$. A permutation of $\Z/n$
+with steps $j_i \in \{0, \dots, d\}$ has the total exponent $\sum_i \lfloor (i + j_i)/n \rfloor = \sum_i j_i/n$ at $t$, its
+\emph{winding}. Hence $\det Z_n(t) = \sum_{w=0}^d z_w t^w$, where $z_w$ is the signed sum over the permutations of winding $w$, and
+$\det Z_n(1) = z_0 + \cdots + z_d$. Let $Z_{pn}(T)$ be the analogous $pn \times pn$ matrix with the periodic variables
+$x_{i + n, j} = x_{ij}$ and the variable $T$ for the winding. Writing its indices as $i + na$ with $0 \le i < n$ and $a \in \Z/p$,
+$Z_{pn}(T) = A_0 \otimes I + A_1 \otimes S_T$, where $Z_n(t) = A_0 + t A_1$ and $S_T$ is the cyclic shift of $\Z/p$ with the entry $T$ at
+the step from $p - 1$ to $0$. The eigenvalues of $S_T$ are the $\lambda$ with $\lambda^p = T$, so
+\[
+  \det Z_{pn}(t^p) = \prod_{\omega^p = 1} \det Z_n(\omega t) = \sum_{j=0}^d \Psi_j(z)\, t^{pj} .
+\]
+Thus $\Psi_j(z)$ is the signed sum over the permutations of $\Z/pn$ of winding $j$, with the periodic variables.
+
+Substitute $x = z$ in \eqref{eq:norm-reduction} and extract the monomial $\prod_{i,j} x_{ij}^{m_j}$. The left side gives
+$d_m = [\prod_{i,j} x_{ij}^{m_j}] \det Z_n(1)^s$, and $(m!)^n d_m = G_s(C_n(m))$. In a term $z^\alpha \Psi_j(z)$ the coefficient is a signed
+count of tuples formed by permutations of $\Z/n$ with prescribed windings and one permutation of $\Z/pn$ of winding $j$. The shift of all
+indices by one, on $\Z/n$ and on $\Z/pn$ at once, generates a group of order $pn = p^{q+1}$ that preserves the signs, the windings and the
+extracted monomial. An orbit of smaller length has length dividing $n$, so it is fixed by the shift by $n$. Then the permutation of
+$\Z/pn$ uses the same step at the $p$ lifts of each row $i$, so some variable $x_{ij}$ occurs with exponent at least $p$, which is impossible
+since all $m_j < p$. Hence these terms are divisible by $p^{q+1}$. In a term $z^\alpha$ of $B_0$ the coefficient $T_{m,\alpha}$ counts tuples
+of permutations of $\Z/n$; under the shift on $\Z/n$ the nonfixed tuples lie in orbits of length a power of $p$, and the fixed tuples
+consist of the permutations with a constant step; the step $l$ has winding $l$ and sign $+1$, because $n$ is odd, so the fixed tuple of
+$z^\alpha$ consists of $\alpha_l$ copies of the step $l$ for each $l$ and gives the monomial $\prod_{i,l} x_{il}^{\alpha_l}$. Thus $T_{m,\alpha} \equiv \delta_{m\alpha} \pmod p$. Hence the vector of the $d_m$ is congruent modulo
+$p^{q+1}$ to $T$ times the vector of the $b_\alpha$, with $T \equiv I \pmod p$. By Corollary~\ref{cor:content}, $p^q$ divides every $d_m$,
+so $p^q$ divides every $b_m$ and $b_m/p^q \equiv d_m/p^q \pmod p$. Corollary~\ref{cor:long-cycles} and $(m!)^n \equiv m!$ finish the proof.
+\end{proof}
+
+\subsection{The alternating formula}\label{subsec:alternating}
+
+In this subsection $x = (x_0, \dots, x_d)$ is a seed supported on $\{0, 1, \dots, d\}$, and $H_{dp}(x)$ is the restriction. On
+polynomials in one variable define, for $1 \le r \le b$,
+\[
+  L_r(t^a) = \begin{cases} (-1)^a/(a+1)^r, & p \nmid a + 1, \\ 0, & p \mid a + 1. \end{cases}
+\]
+For $d$ variables $t_1, \dots, t_d$ let $\Delta(t) = \prod_{i < j} (t_j - t_i)$ and $e(t) = (1, e_1(t), \dots, e_d(t))$ with the
+elementary symmetric polynomials $e_j$.
+
+\begin{proposition}\label{prop:alternating}
+For every homogeneous polynomial $\phi(x_0, \dots, x_d)$ of degree $b - d$,
+\[
+  [x_0^b \cdots x_d^b]\, H_{dp}(x)\, \phi(x) = C_d\, (L_1 \otimes \cdots \otimes L_d) \bigl(\Delta(t)\, \phi(e(t))\bigr), \qquad
+  C_d = \prod_{i=1}^d i \binom di \prod_{1 \le i < j \le d} (j - i) ,
+\]
+where $L_r$ acts on $t_r$. For $d = 4$, $C_4 = 27648$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} For an integral homogeneous polynomial $P$ of degree $(d+1)b$ put
+$\mathcal I(P) = [t_1^{p-1} t_2^{2p-1} \cdots t_d^{dp-1}]\, \Delta(t)\, P(e(t))$. Since
+$\prod_\omega (1 + \omega u) = 1 + u^p$, one has $\Psi_j(e(t)) = e_j(t_1^p, \dots, t_d^p)$. For $j > 0$ this lowers the target
+exponents by $p$ on a nonempty set of positions; at the smallest such position the exponent becomes negative or equal to that
+of the previous position, and the coefficient of the alternating polynomial vanishes. For $j = 0$ the remaining factor has
+degree at most $(d+1)b - p + d - 1 = dp - 2$ in each $t_i$, too small for $t_d^{dp-1}$. Thus $\mathcal I$ vanishes on multiples of
+the $\Psi_j$. Furthermore $\mathcal I(x_0^b \cdots x_d^b) = 1$: to reach $t_d^{dp-1}$ every factor $e_j$, $j \ge 1$, must contribute
+$t_d$ and $\Delta$ must contribute $t_d^{d-1}$, and the same argument applies to the remaining variables. Hence, modulo $p$,
+$\mathcal I$ vanishes on multiples of the $x_j^p$ and is the extraction of $x_0^b \cdots x_d^b$ in degree $(d+1)b$. With an
+integral lift of $\phi$, \eqref{eq:norm-reduction} and Proposition~\ref{prop:norm} give
+\[
+  [x^{b \mathbf 1}]\, H_{dp}\, \phi \equiv p^{-q}\, \mathcal I\bigl((x_0 + \cdots + x_d)^{dp}\, \phi\bigr) \pmod p .
+\]
+
+\emph{Step 2.} Under the substitution the power becomes $\prod_i (1 + t_i)^{dp}$, and $\Delta\, \phi(e(t))$ is an integral
+combination of alternants $\det(t_i^{a_j})$ with $0 \le a_1 < \cdots < a_d \le (b - d) + d - 1 = p - 2$. For such an alternant the
+undivided value is $\det_{i,j} \binom{dp}{ip - k_j}$ with $k_j = a_j + 1 \in \{1, \dots, b\}$, and the right side of the proposition
+is $C_d \det_{r,j} L_r(t^{k_j - 1})$. For $1 \le k \le b$, in the localisation at $p$,
+\[
+  \binom{dp}{ip - k} = p\, i \binom{dp}{ip} f_k(ip), \qquad
+  f_k(X) = (-1)^{k-1} \frac{\prod_{u=1}^{k-1} (u - X)}{\prod_{u=1}^{k} (u + dp - X)} ,
+\]
+and modulo $p$ the Taylor coefficients of $f_k$ at $0$ are those of $(-1)^{k-1}/(k - X)$. After the $d$ row factors $p$, expand the
+columns in the vectors $((ip)^a)_{i=1}^d$. Equal exponents give zero, and $d$ distinct exponents have sum at least $\binom d2$, with
+equality only for $\{0, 1, \dots, d-1\}$. Since $d + \binom d2 = q$, the determinant divided by $p^q$ is congruent to
+\[
+  \Bigl(\prod_{i=1}^d i \binom di\Bigr) \prod_{1 \le i < j \le d} (j - i)\, \det_{r,j}\Bigl(\frac{(-1)^{k_j - 1}}{k_j^{\,r}}\Bigr)
+  = C_d\, \det_{r,j} L_r(t^{k_j - 1}) ,
+\]
+using $\binom{dp}{ip} \equiv \binom di$. Linearity gives the proposition.
+\end{proof}
+
+The same functionals describe the pairing of every basis form of Theorem~\ref{thm:basis} with the seeds on $d + 1$ positions.
+
+\begin{lemma}\label{lem:pairing}
+Let $l = (l_1, \dots, l_d)$ with $1 \le l_i \le b$, and let $\phi(x_0, \dots, x_d)$ be homogeneous of degree $b - d$. On the seeds supported
+on $\{0, \dots, d\}$,
+\[
+  [x_0^b \cdots x_d^b]\, \phi(x)\, \mathcal P_l(A) = (-1)^{\binom d2} \prod_{i=1}^d (l_i - 1)!\; (L_{l_1} \otimes \cdots \otimes L_{l_d})
+  \bigl(\Delta(t)\, \phi(e(t))\bigr) ,
+\]
+where $L_{l_i}$ acts on $t_i$.
+\end{lemma}
+
+\begin{proof}
+Let $f(z) = \sum_{j=0}^d x_j z^j$ and $E(u) = \sum_{k=0}^b u^k/k!$. Since $E(u)^j \equiv E(ju)$ modulo $u^p$, the polynomial $f(E(u))$ is
+congruent to $A(u) = \sum_j x_j E(ju)$ modulo $u^p$, and its coefficients lie in the ideal of the $x_j$. By Lemma~\ref{lem:invariance}(c)
+and (b), applied to $f(E(u))$,
+\[
+  \Bigl(\prod_i l_i\Bigr) \mathcal P_l = \Bigl[\prod_{i=1}^d u_i^{b-l_i}\Bigr]\, \frac{\prod_i \mathcal N(u_i)}{\Delta(u)^p}, \qquad
+  \mathcal N(u) = f(E(u))^b\, f'(E(u))\, E'(u) .
+\]
+The quotient $B(x, z) = \prod_{i=1}^d f(z_i)^b\, z_i f'(z_i)/\Delta(z)^p$ is a polynomial by Lemma~\ref{lem:interpolation}, and as power series
+$\prod_i \mathcal N(u_i)/\Delta(u)^p = B(x, E(u))\, \vartheta(u)^p \prod_i E'(u_i)/E(u_i)$ with $\vartheta(u) = \Delta(E(u))/\Delta(u)$. Here
+$\vartheta^p$ is a power series in the $u_i^p$ with constant term $1$, and $E'(u)/E(u) = 1 + u^b/E(u)$. All target exponents $b - l_i$ are
+less than $b$, so $(\prod_i l_i)\, \mathcal P_l = [\prod_i u_i^{b - l_i}]\, B(x, E(u))$. By Lemma~\ref{lem:interpolation}, multiplied by
+$\prod_i z_i$,
+\[
+  [x^{b \mathbf 1}]\, \phi(x)\, B(x, z) = (-1)^q \Bigl(\prod_i z_i\Bigr)^b \Delta(v)\, \phi(e(v)), \qquad v_i = -1/z_i .
+\]
+Substitute $z_i = E(u_i)$. For $0 \le a \le b - 1$ and $1 \le l \le b$,
+\[
+  [u^{b-l}]\, E(u)^b \bigl(-1/E(u)\bigr)^a = (-1)^a\, [u^{b-l}]\, E\bigl((b - a)u\bigr) = (-1)^a \frac{(b-a)^{b-l}}{(b-l)!}
+  = -\, l!\, L_l(t^a) ,
+\]
+since $b - a \equiv -(a+1)$, $(a+1)^{p-1} = 1$ and $(b - l)!\, l! \equiv (-1)^{l+1}$. Hence
+$(\prod_i l_i)\, [x^{b\mathbf 1}]\, \phi\, \mathcal P_l = (-1)^{q+d} \prod_i l_i!\, (L_{l_1} \otimes \cdots \otimes L_{l_d})(\Delta(t)\phi(e(t)))$,
+and $q + d \equiv \binom d2 \pmod 2$.
+\end{proof}
+
+\subsection{The product formula}\label{subsec:product}
+
+Let
+\begin{equation}\label{eq:eps}
+  \varepsilon_d = (-1)^{\binom d2}\, \frac{(d!)^d}{\bigl(\prod_{j=1}^{d-1} j!\bigr)^2}, \qquad
+  C_d = \prod_{i=1}^d i \binom di \prod_{1 \le i < j \le d} (j - i) = \frac{(d!)^d}{\prod_{j=1}^{d-1} j!} ;
+\end{equation}
+the second form of $C_d$ follows from $\prod_{i<j} (j - i) = \prod_{j=0}^{d-1} j!$ and $\prod_{i=1}^d \binom di = (d!)^{d+1}/(\prod_{i=0}^d i!)^2$.
+
+The proof compares both sides on $d + 1$ seed positions, where the alternating formula describes the cyclic form and
+Lemma~\ref{lem:pairing} the product.
+
+\begin{theorem}\label{thm:product}
+Let $p$ be an odd prime and $1 \le d \le p - 1$. For the moment series $A$ of the seed,
+\[
+  H_{dp} = \varepsilon_d\, P_b(A)\, P_{2b}(A) \cdots P_{db}(A) = \varepsilon_d\, \mathcal P_{(1, 2, \dots, d)}(A) .
+\]
+In particular $H_{dp}$ is homogeneous of weight $\binom{d+1}{2} b$, and for $d = 4$
+\[
+  H = 2304\, P_b(A)\, P_{2b}(A)\, P_{3b}(A)\, P_{4b}(A) .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\Pi = \mathcal P_{(1, \dots, d)}(A)$; note $ib = ip - i$. By Theorem~\ref{thm:basis}, $\Pi \in \mathcal K_d$, so $H_{dp} - \varepsilon_d \Pi$ is a form of degree $dp$ that
+satisfies the lowering equations, and by Corollary~\ref{cor:support} it suffices to show that it vanishes on the seeds supported on
+$\{0, \dots, d\}$. There the forms of degree $dp$ in the truncated ring of $x_0, \dots, x_d$ are separated by the extractions
+$[x^{b \mathbf 1}]\, (\cdot)\, \phi$ with $\phi$ homogeneous of degree $(d+1)b - dp = b - d$. By Proposition~\ref{prop:alternating} and Lemma~\ref{lem:pairing} with $l = (1, \dots, d)$, both extractions are multiples of
+$(L_1 \otimes \cdots \otimes L_d)(\Delta(t)\, \phi(e(t)))$, with the factors $C_d$ for $H_{dp}$ and $(-1)^{\binom d2} \prod_{j<d} j!$ for $\Pi$.
+Their ratio is $\varepsilon_d$ by \eqref{eq:eps}. Finally $\varepsilon_4 = 24^4/12^2 = 2304$.
+\end{proof}
+
+For instance $H_p = P_b$, $H_{2p} = -4 P_b P_{2b}$ and $H_{3p} = -54 P_b P_{2b} P_{3b}$. The case $d = 1$ can be checked by hand. For a
+profile with $m_0 = p - k$ and $m_1 = k$, $1 \le k \le b$, the only permutations that use the two diagonals of $C(m)$ are the identity
+and the cyclic shift, so $[Y^{C(m)}] \det(Y)^p = \binom pk$ and $G_p(C(m)) = ((p-k)!\, k!)^p \binom pk$. Hence $h_p(m) = ((p-k)!\, k!)^{p-1}
+(p-1)! \equiv -1$. On the other side, the multinomial theorem applied to $A(u) \equiv \sum_j x_j E(ju)$, with $E(u) = \sum_{k \le b} u^k/k!$, shows that the coefficient of
+$x^m/m!$ in $P_b(A)$ is $[u^b]\, E(u)^k = [u^b]\, E(ku) = k^b/b! \equiv -1$, by Wilson's theorem.
+
+
+The raising operator $R = \sum_{i=0}^{b-1} X_{i+1}\, \partial_{X_i}$ in the unscaled moments acts on the moment series as
+$R A = A'$.
+
+\begin{corollary}\label{lem:raising}
+$R\, H_{dp} = 0$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:invariance}(d) with $j = 0$, $R$ replaces a factor $P_{ib}$ of $\Pi$ by $(ib + 1) P_{ib + 1}$. For $i = 1$ the index is
+$p$, and for $i \ge 2$ it is $ip - (i - 1)$, which repeats the index $l_{i-1} = i - 1$; in both cases the term vanishes, the second by
+Lemma~\ref{lem:invariance}(b).
+\end{proof}
+
+Let $T = X_1\, \partial_{X_b}$. On the moment series $TA = X_1 u^b/b! \equiv -u^b A'$ modulo $u^p$. In the seed coordinates $R + T$ is the
+derivation $\sum_j j\, x_j \partial_{x_j}$, because $j^p = j$; it multiplies the monomial $x^m$ by the \emph{index moment}
+$\mu(m) = \sum_j j\, m_j \in \F_p$.
+
+\begin{lemma}\label{lem:stable}
+For $1 \le d \le b$ the derivations $R$ and $T$ map $\mathcal K_d$ into itself.
+\end{lemma}
+
+\begin{proof}
+A derivation $\delta$ that maps each $Y_i$ to a linear form acts on the moment series by an $\F_p$-linear operator $\lambda_\delta$ of $\F_p[u]/(u^p)$,
+extended to series with coefficients in the moment ring, namely $\lambda_{D_k} g = u^k g$, $\lambda_R g = g'$ and $\lambda_T g = -u^b g'$, all modulo $u^p$.
+Applying $\delta$ coefficientwise commutes with these operators, so $[\delta, \delta']$ acts by $[\lambda_{\delta'}, \lambda_\delta]$. Hence
+$[D_k, R] = k D_{k-1}$ and $[D_k, T] = -\mathbf 1_{k=1} D_b$, where $D_0 = \sum_i Y_i \partial_{Y_i}$ is the Euler operator, because
+$(u^k g)' - u^k g' = k u^{k-1} g$ and $u^b \cdot k u^{k-1} g \equiv \mathbf 1_{k=1} u^b g$ modulo $u^p$. On forms of degree $dp$ the Euler
+operator is multiplication by $dp \equiv 0$. For $G \in \mathcal K_d$ therefore $D_k R G = k D_{k-1} G = 0$ and $D_k T G = -\mathbf 1_{k=1} D_b G = 0$
+for $1 \le k \le b$.
+\end{proof}
+
+\subsection{Other borders}\label{subsec:borders}
+
+The product formula determines the cyclic forms of all borders up to $bp$. Note $H_0 = 1$.
+
+\begin{corollary}\label{cor:borders}
+The exponents $B(s)$ and the cyclic forms of the borders next to $dp$ are as follows.
+\begin{enumerate}[label=(\alph*)]
+\item For $0 \le d \le b$ and $0 \le t \le b - d$, $B(dp + t) = \binom{d+1}{2}$ and $H_{dp + t} = X_0^t\, H_{dp}$.
+\item For $1 \le d \le b$ and $0 \le a \le d$, $B(dp - a) = \binom{d+1}{2} - a$ and $\partial_{X_b}^a H_{dp} = d^a H_{dp - a}$.
+\end{enumerate}
+Every border $0 \le s \le bp$ is of one of these forms, so every $H_s$ is an explicit multiple of a product of the $P_n(A)$, of $X_0$
+and of derivatives in $X_b$, and it is homogeneous of weight $B(s)\, b$.
+\end{corollary}
+
+\begin{proof}
+For $1 \le j \le d$ one has $g_j(dp + t) = \lceil (dp + t - j(p-1))/p \rceil = d - j + 1$, since $1 \le t + j \le b$, and for
+$j \ge d + 1$ the numerator is at most $dp + b - d - (d+1)(p-1) = 0$, so $g_j(dp + t) = 0$. Likewise $g_j(dp - a) = d - j + [j > a]$ for
+$j \le d$, and $g_j(dp - a) = 0$ for $j > d$, where the expression inside the maximum may be negative. This gives the two values of $B$.
+
+(a) Let $E$ be a $p \times p$ table with entries less than $p$. Every table $T \le E$ has entries less than $p$, so $T!$ is a unit, and
+$p^{B(dp)}$ divides $[Y^T] \det(Y)^{dp} = G_{dp}(T)/T!$. Since $B(dp + t) = B(dp)$,
+\[
+  \frac{[Y^E] \det(Y)^{dp+t}}{p^{B(dp)}} = \sum_{T \le E} [Y^{E - T}] \det(Y)^t\, \frac{[Y^T] \det(Y)^{dp}}{p^{B(dp)}} ,
+\]
+which says $\mathcal G_{dp+t}(Y) = \det(Y)^t\, \mathcal G_{dp}(Y)$ in the truncated ring, with $\mathcal G_s$ as in the proof of
+Lemma~\ref{lem:covariance}. Apply the map $\Phi$ of that proof. It is multiplicative on invariant polynomials,
+it sends $\mathcal G_s$ to $H_s$, and the fixed terms of $\det Y$ are the $p$ translations, with sign $+1$, so $\Phi(\det Y) = \sum_e y_e = X_0$.
+
+(b) Cayley's identity $\det(\partial_Z) \det(Z)^t = \prod_{j=0}^{b} (t + j) \det(Z)^{t-1}$ for $p \times p$ matrices
+\cite[Theorem~2.1]{CSS}, applied $a$ times,
+gives $\det(\partial_Z)^a \det(Z)^{dp} = c_a \det(Z)^{dp - a}$ with $c_a = \prod_{i=0}^{a-1} \prod_{j=0}^{b} (dp - i + j)$. For each $i$
+exactly the factor with $j = i$ is divisible by $p$, namely $dp$, and the others have product congruent to $\prod_{j \ne i} (j - i) \equiv -1$;
+so $c_a/p^a \equiv (-d)^a$. Let $m$ be a profile with $|m| = dp - a$ and all entries less than $p$, and extract $C(m)!\, [Z^{C(m)}]$ from both
+sides. The left side becomes the signed sum, over ordered $a$-tuples of permutation matrices, of $G_{dp}(C(m) + P_1 + \cdots + P_a)$, and
+the right side becomes $c_a\, G_{dp-a}(C(m))$. Divide by $p^{B(dp)}$. The simultaneous rotation of rows and columns preserves values and
+signs, so modulo $p$ only tuples of translations remain; translations are even permutations, and terms with an entry at least $p$ vanish
+by Corollary~\ref{cor:content}. This gives $(\sum_j \partial_{x_j})^a H_{dp} = (-d)^a H_{dp - a}$. In moments
+$\sum_j \partial_{x_j} = \sum_i (\sum_j j^i)\, \partial_{X_i} = -\partial_{X_b}$, because $\sum_j j^i$ vanishes for $i < b$ and equals $-1$ for
+$i = b$.
+
+The intervals $[dp - d, dp + b - d] = [db, (d+1) b]$, $0 \le d \le b$, cover $[0, bp]$. The weights follow from
+Theorem~\ref{thm:product}, since $X_0$ has weight $0$ and $\partial_{X_b}$ lowers the weight by $b$.
+\end{proof}
+
+\subsection{Sharpness of the common factor}\label{subsec:sharp}
+
+The cyclic forms are nonzero, and this shows that the bound of Proposition~\ref{prop:content} cannot be improved for any border up to
+$bp$.
+
+\begin{theorem}\label{thm:sharp}
+Let $p$ be an odd prime and $1 \le s \le bp$.
+\begin{enumerate}[label=(\alph*)]
+\item For every set $S \subset \F_p$ with $|S| = \lceil s/b \rceil$ there is a profile $m$ with support $S$, all entries less than $p$ and
+border $s$ such that $v_p(G_s(C(m))) = B_p(s)$.
+\item For every $n \ge 1$ the minimum of $v_p(G_s(T))$ over the regular $n \times n$ tables $T$ with border $s$ is $B_n(s)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Write $\lceil s/b \rceil = d + 1$, so that $db < s \le (d+1) b$, and let $S$ have $d + 1$ elements. It suffices to show that the
+restriction of $H_s$ to the seeds supported on $S$ is nonzero: then some profile $m$ with support in $S$ has $h_s(m) \ne 0$, and its support
+is all of $S$, since $d$ positions carry at most $db < s$. On these seeds $X_0, \dots, X_d$ are coordinates, by the Vandermonde matrix on
+$S$, and the higher moments are combinations of lower ones, so as in Corollary~\ref{cor:support} it suffices to find a monomial of $H_s$ in
+$X_0, \dots, X_d$ alone; $H_s$ is homogeneous by Corollary~\ref{cor:borders}. If $s = dp + t$ with $0 \le t \le b - d$, then
+$H_s = X_0^t H_{dp}$, with $H_0 = 1$ for $d = 0$, and $H_{dp}$ contains $X_0^d X_1^b \cdots X_d^b$ with the nonzero coefficient
+$(-1)^d \varepsilon_d/d!$ by Theorem~\ref{thm:product} and Corollary~\ref{cor:top-coefficient}, so $H_s$ contains $X_0^{d+t} X_1^b \cdots X_d^b$. Otherwise $s = dp - a$ with $1 \le a \le d - 1$. Then
+$\partial_{X_b}^{d-a} H_s = d^{-a} \partial_{X_b}^d H_{dp} = d^{d-a} H_{db}$ by Corollary~\ref{cor:borders}(b), and $H_{db} = X_0^{b-d+1}
+H_{(d-1)p} \ne 0$ by the first case, so $H_s \ne 0$. The first part of the proof of Proposition~\ref{prop:triangular} does not use the
+degree: the lexicographically smallest monomial $X^\alpha$ of $H_s$, with last nonzero exponent $\alpha_k$, satisfies
+$\sum_{t < k} (p - \alpha_t) \le b$. With $p - \alpha_k \le b$ this gives $(k+1)p \le s + 2b < (d+2)p$, so $k \le d$.
+
+(b) By (a) the bound is attained for $n = p$. If $T$ is a regular $n \times n$ table with $n \ge 2$ and $v_p(G_s(T)) = B_n(s)$, expand it by
+Lemma~\ref{lem:transport} along its first row. The factor $a!\,\gamma!$ has valuation at least $g_n(s)$, every child has valuation at least
+$B_{n-1}(s)$, and $B_n(s) = B_{n-1}(s) + g_n(s)$; so some child $C + U$ has $v_p(G_s(C + U)) = B_{n-1}(s)$. This gives the bound for all
+$n \le p$. For $n > p$ choose $n' = p^r \ge n$. By Corollary~\ref{cor:long-cycles}, the table $C_{n'}(m)$ for a profile $m$ from (a), placed on
+the positions $0, \dots, b$, has $v_p(G_s(C_{n'}(m))) = B(s)$, and $B_{n'}(s) = B_p(s)$ because $g_j(s) = 0$ for $j \ge p$. Descending from $n'$ to
+$n$ as before gives the bound for $n$.
+\end{proof}
+
+For $s \le p(p-1)$, part (b) also follows from McBee's determination of the stable exponent \cite[Theorem~1]{McBee}, which
+equals $B_n(s)$ for large $n$ in this range, together with the monotonicity of $e_p(s, n) - B_n(s)$ in $n$ given by
+Lemma~\ref{lem:transport}, where $e_p(s, n)$ is the minimum in (b); the proof above is independent and gives cyclic witnesses on every
+minimal support.
+
+Theorem~\ref{thm:sharp} determines a representation-theoretic invariant. For a partition $\lambda$ the $p$-Schaper number $\nu_p(\lambda)$ of the Specht
+lattice $S^\lambda$ is the $p$-adic valuation of the greatest common divisor of the inner products of its integral polytabloids. For the
+rectangle $(n^s)$, with $s$ rows of length $n$, Fayers's graph interpretation of the Gram form \cite[Proposition~3.6]{Fayers} identifies this
+greatest common divisor with the greatest common divisor of the numbers $G_s(T)$ over the regular $n \times n$ tables $T$ with border $s$,
+as stated in \cite[Section~3.2]{Ercan2}.
+
+\begin{corollary}\label{cor:schaper}
+Let $p$ be an odd prime, $n \ge 1$ and $1 \le s \le p(p-1)$. Then $\nu_p((n^s)) = B_n(s)$ for the rectangular partition $(n^s)$. In
+particular $\nu_p((n^{dp})) = \binom{d+1}{2}$ for $1 \le d < p$ and $n \ge d$.
+\end{corollary}
+
+\begin{proof}
+By the identification above and Theorem~\ref{thm:sharp}(b), and by Corollary~\ref{cor:content} for $s = dp$.
+\end{proof}
+
+For $s = 2p - 1$ and for $2p \le s \le 3p - 3$ and $n \ge 2$ this gives the values $2$ and $3$ found by Ercan \cite[Theorem~14]{Ercan2}. As for Theorem~\ref{thm:sharp}(b), the corollary also follows from \cite[Theorem~1]{McBee},
+where the greatest common divisor is identified with the rectangular $p$-Schaper number as well.
+
+The proof of Theorem~\ref{thm:sharp} also gives the sum of the coefficients on a minimal support.
+
+\begin{corollary}\label{cor:support-sums}
+Let $1 \le s \le bp$, write $s = db + r$ with $0 \le d \le b$ and $1 \le r \le b$, and let $S \subset \F_p$ have $d + 1$ elements. Then
+\[
+  \sum_{\operatorname{supp} m = S} h_s(m) = \begin{cases} 0, & r < d, \\ \varepsilon_d\, r!/d!, & r \ge d, \end{cases}
+\]
+the sum over the profiles with support $S$, border $s$ and all entries less than $p$, with $\varepsilon_0 = 1$. In particular
+$\sum_{\operatorname{supp} m = S} h_{dp}(m) = \varepsilon_d$ for every set $S$ of $d + 1$ elements, and for $d = 4$ the sum is $2304$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:product} and Corollary~\ref{cor:top-coefficient} the coefficient of $X_0^d X_1^b \cdots X_d^b$ in $H_{dp}$ is
+$(-1)^d \varepsilon_d/d!$. As $H_{dp}$ has the largest possible weight, this coefficient is also the
+top coefficient of $X_0^{b-d} H_{dp}$ restricted to any set $S$ of $d + 1$ positions. Now let $S$ be arbitrary and multiply the restriction of
+$H_s$ to $S$ by $X_0^{b-r}$. If $r < d$, then $s = dp - (d - r)$ and $H_s$ has weight less than $\binom{d+1}{2} b$ by
+Corollary~\ref{cor:borders}, so the top coefficient vanishes. If $r \ge d$, then $H_s = X_0^{r-d} H_{dp}$ and the top coefficient is
+$(-1)^d \varepsilon_d/d!$. In the seed variables the same top coefficient is, by Lemma~\ref{lem:top},
+\[
+  (b - r)! \sum_m \frac{h_s(m)}{\prod_{j \in S} m_j!\, (b - m_j)!} = (-1)^{r+1} \frac{1}{r!}\, (-1)^{s + d + 1} \sum_m h_s(m)
+  = \frac{(-1)^d}{r!} \sum_m h_s(m) ,
+\]
+by $m!\, (b - m)! \equiv (-1)^{m+1}$ and $s \equiv r \pmod 2$; every profile here has support $S$. This gives the corollary.
+\end{proof}
+
+These sums are universal, although the single coefficients $h_s(m)$ depend on the profile. They can be refined by the
+index moment.
+
+\begin{corollary}\label{cor:index-moments}
+Let $1 \le d \le b$, $q = \binom{d+1}{2}$, $S \subset \F_p$ with $d + 1$ elements and $a \in \F_p$. Then
+\[
+  \sum_{\substack{\operatorname{supp} m = S \\ \mu(m) = a}} h_{dp}(m) = \varepsilon_d\, (\mathbf 1_{a = 0} - q) ,
+\]
+the sum over the profiles with border $dp$ and all entries less than $p$.
+\end{corollary}
+
+\begin{proof}
+Let $Z = R + T$; then $\pi_a = 1 - (Z - a)^b$ multiplies $x^m$ by $1$ if $\mu(m) = a$ and by $0$ otherwise. Write
+$\Pi = \mathcal P_{(1,\dots,d)}(A)$. By Corollary~\ref{lem:raising} $R \Pi = 0$, and by Lemma~\ref{lem:invariance}(d) with $j = b$ applied to
+$-T$, $T \Pi = -\mathcal P_{(b, 2, \dots, d)}(A)$: the first factor $P_b$ becomes $P_1$, the second an index divisible by $p$, and the other
+factors give products with $\sum_i \lfloor n_i/p \rfloor < \binom d2$, which vanish by (b). The operator $R$ raises the weight by $1$ and $T$
+changes it by $1 - b$. In a word of $(Z - a)^b$ applied to $\Pi$, the first letter different from $-a$ must be $T$, since $R \Pi = 0$; so no
+word raises the weight above $qb$, and the weight stays $qb$ only for the word $(-a)^b$ and for $R^{b-1} T$. By (d) with $j = 0$, $R$ replaces
+$P_{ip - l}$ by $(1 - l) P_{ip - (l-1)}$. After $k$ steps the surviving indices are distinct positive integers, by the alternation, with sum $q$, hence a permutation $\sigma$ of
+$1, \dots, d$; the allocation of $l_i - \sigma(i)$ steps to the factor $i$ contributes $(-1)^k k! \prod_i \binom{l_i - 1}{\sigma(i) - 1}$, and the
+alternation contributes $\sgn(\sigma)$. For $k < p$ this gives
+\begin{equation}\label{eq:raising-power}
+  R^k \mathcal P_l = (-1)^k k!\, \det_{i,j} \binom{l_i - 1}{j - 1}\, \Pi = (-1)^k k!\, \frac{\Delta(l_1 - 1, \dots, l_d - 1)}{\prod_{j<d} j!}\, \Pi
+  \qquad \Bigl(\sum_i l_i = q + k\Bigr) ,
+\end{equation}
+and $(-1)^k k! \equiv -1$ for $k = b - 1$ and for $k = b$. For $l = (b, 2, \dots, d)$ the quotient is
+$\prod_{j=2}^d (j + 1) \cdot \prod_{j \le d-2} j!/\prod_{j \le d-1} j! = q$. Hence $R^{b-1} T \Pi = q\, \Pi$: the form $\pi_a H_{dp}$ has no component of weight above $qb$, and its component of weight $qb$ is
+$(\mathbf 1_{a=0} - q) H_{dp}$. As in the proof of Corollary~\ref{cor:support-sums}, with $r = d$, the top coefficient of
+$X_0^{b-d}\, \pi_a H_{dp}$ restricted to $S$ is $(-1)^d/d!$ times the sum in question, and by the weights it is
+$(\mathbf 1_{a=0} - q)(-1)^d \varepsilon_d/d!$.
+\end{proof}
+
+For $d = 4$ the sum over the profiles with index moment $0$ is $-9 \cdot 2304$, and $(p - 5)!\, (-9 \cdot 2304) \equiv 864$, because
+$(p-5)! \equiv -1/24$. Theorem~\ref{thm:kernel-functional} shows that this is the constant of
+Theorem~\ref{thm:main}.
+
+
+

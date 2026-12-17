@@ -1,0 +1,232 @@
+\section{Computations}\label{sec:computation}
+
+Throughout this section $p \ge 7$ is a prime, and $a(M)$, $V$, $A$ and $\mathcal C$ are as in Section~\ref{subsec:results}. For
+the computations it is convenient to have the weights $a(M)$ for matrices of any size $n$: if $M$ is an $n \times n$ matrix
+of nonnegative integers with all row and column sums $p$, write $a_n(M) = [Y^M] \det(Y)^p$, with $Y$ an $n \times n$ matrix
+of indeterminates. As in the case $n = 4$, the prime $p$ divides $a_n(M)$ unless $M$ is $p$ times a permutation matrix.
+
+\subsection{The weights}\label{subsec:weights}
+
+The first lemma evaluates $a_n(M)/p$ modulo $p$ by a single cofactor. For a square matrix $M$ let $C_{ij}(M)$ be its
+signed cofactor at $(i,j)$, and let $M! = \prod_{k,l} M_{kl}!$.
+
+\begin{lemma}\label{lem:cofactor}
+Let $n \ge 2$ and let $M$ be an $n \times n$ matrix of nonnegative integers with all row and column sums $p$.
+\begin{enumerate}[label=(\alph*)]
+\item If every entry of $M$ is less than $p$, then for all $i, j$
+\[
+  \frac{a_n(M)}{p} \equiv (-1)^n\, \frac{C_{ij}(M)}{M!} \pmod p .
+\]
+In particular $a_n(M)/p \not\equiv 0 \pmod p$ if and only if $M$ has rank $n - 1$ over $\F_p$.
+\item If $M_{ij} = p$, then $a_n(M) = (-1)^{i+j} a_{n-1}(M')$, where $M'$ is obtained from $M$ by deleting row $i$ and
+column $j$.
+\end{enumerate}
+\end{lemma}
+
+The proof uses the following description of $\det(Y)^{p-1}$ modulo $p$. Let $b = p - 1$ and let $T$ be an $n \times n$
+table with all row and column sums $b$. Then
+\begin{equation}\label{eq:det-b}
+  [Y^T] \det(Y)^b \equiv \frac{(b!)^n}{T!} \pmod p .
+\end{equation}
+This is Glynn's formula \cite[Section~3 and Theorem~3.1]{Glynn}: the modular determinant $\det_p(A)$, which is $(-1)^n$ times the
+sum of $A^T/T!$ over the tables $T$ with all row and column sums $p - 1$, equals $\det(A)^{p-1}$; note that
+$(b!)^n \equiv (-1)^n$. For completeness, here is a short derivation from Lemma~\ref{lem:top}. Let $\phi(Y)$ be the coefficient of $z_1^b \cdots z_n^b$ in
+\[
+  \prod_{i=1}^n \Bigl(\sum_j y_{ij} z_j\Bigr)^b ,
+\]
+computed modulo the $z_j^p$. By Lemma~\ref{lem:top} over the field $\F_p(Y)$, with $G = Y$, $\phi(Y) = \det(Y)^b \phi(I) = \det(Y)^b$. Expanding each factor
+$(\sum_j y_{ij} z_j)^b$ by the multinomial theorem
+gives $\phi(Y) = \sum_T (b!)^n\, Y^T / T!$, and \eqref{eq:det-b} follows.
+
+\begin{proof}[Proof of Lemma~\ref{lem:cofactor}]
+(a) Choose $(i,j)$ with $M_{ij} > 0$. Differentiating $\det(Y)^p$ with respect to $y_{ij}$ over the integers gives
+$p \det(Y)^b C_{ij}(Y)$, where $C_{ij}(Y)$ is the cofactor of the generic matrix. Let $E_{ij}$ be the matrix with a single
+entry $1$ at $(i,j)$. Comparing the coefficients of $Y^{M - E_{ij}}$ gives
+\[
+  M_{ij}\, \frac{a_n(M)}{p} = [Y^{M - E_{ij}}]\, \det(Y)^b\, C_{ij}(Y)
+  = \sum_{\sigma(i) = j} \sgn(\sigma)\, [Y^{M - P_\sigma}] \det(Y)^b ,
+\]
+where $P_\sigma$ is the permutation matrix of $\sigma$ and the coefficient is zero when $M - P_\sigma$ has a negative entry.
+By \eqref{eq:det-b} each term is congruent to $\sgn(\sigma) (b!)^n \prod_k M_{k\sigma(k)} / M!$ modulo $p$, and the sum of
+$\sgn(\sigma) \prod_k M_{k\sigma(k)}$ over the permutations with $\sigma(i) = j$ is $M_{ij} C_{ij}(M)$. Since
+$0 < M_{ij} < p$ and $b! \equiv -1$ by Wilson's theorem, the congruence follows for this $(i,j)$. Over $\F_p$ the vector of
+ones lies in the kernel of $M$ and of its transpose. If $M$ has rank $n - 1$, its adjugate is therefore a nonzero multiple of
+the all-ones matrix, and if the rank is smaller the adjugate is zero. In both cases all cofactors of $M$ agree modulo $p$,
+which gives the statement for every $(i,j)$.
+
+(b) Row $i$ and column $j$ of $M$ have no other nonzero entry. In each of the $p$ factors of $\det(Y)^p$ the term must
+therefore use $y_{ij}$, and its other entries form a term of the determinant of the minor at $(i,j)$, with the sign
+$(-1)^{i+j}$. Hence $a_n(M) = ((-1)^{i+j})^p a_{n-1}(M') = (-1)^{i+j} a_{n-1}(M')$, as $p$ is odd.
+\end{proof}
+
+The lemma determines $A$ on all of $V$. Let $W \in V$ and let $\bar W$ be the integer matrix whose entries are the
+representatives of the entries of $W$ in $\{0, 1, \dots, p-1\}$. The row and column sums of $\bar W$ are multiples of $p$.
+A matrix $M$ with all row and column sums $p$ and $M \equiv W$ is obtained from $\bar W$ by changing some zero entries into $p$, and
+such an entry forces its row and column of $\bar W$ to be zero.
+
+\begin{corollary}\label{cor:weight-cases}
+Let $W \in V$.
+\begin{enumerate}[label=(\alph*)]
+\item If all row and column sums of $\bar W$ are $p$, then $A(W) \equiv C_{44}(\bar W)/\bar W! \pmod p$, and $A(W) \ne 0$ if
+and only if $W$ has rank $3$.
+\item If $\bar W$ has exactly one zero row $i$ and one zero column $j$, and all other row and column sums are $p$, then
+$A(W) \equiv -(-1)^{i+j}\, C(\bar W')/\bar W'! \pmod p$, where $\bar W'$ is the $3 \times 3$ matrix obtained by deleting
+row $i$ and column $j$ and $C(\bar W')$ is any of its cofactors.
+\item In all other cases $A(W) = 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In case (a) the only lift is $M = \bar W$, and Lemma~\ref{lem:cofactor}(a) with $n = 4$ applies. In case (b) the only lift
+puts $p$ at $(i,j)$, and Lemma~\ref{lem:cofactor}(b) and then (a) with $n = 3$ give the formula. If some line of
+$\bar W$ has sum at least $2p$, there is no lift. Otherwise all row and column sums of $\bar W$ are $0$ or $p$, and counting the
+total sum by rows and by columns shows that the numbers of zero rows and zero columns agree, say both are $k$. The lifts
+correspond to the bijections between the zero rows and the zero columns. If $k \ge 3$, every lift is of the form $pP$ and
+is excluded. If $k = 2$, there are two lifts. In both, every factor of $\det(Y)^p$ uses the two full entries and a term of
+the complementary $2 \times 2$ minor, and the two Laplace signs of the full entries are opposite. Since $p$ is odd, the two
+coefficients cancel.
+\end{proof}
+
+\subsection{Pairs of rows}\label{subsec:row-pairs}
+
+For four distinct colours $u$ the sum $\mathcal C(u)$ has $p^{18}$ terms. Lemma~\ref{lem:row-pairs} reduces it to sums over pairs of rows, and this
+reduction made the computation at $p = 31$ possible. Let $L = \{x \in \F_p^4 : \sum_j x_j = 0\}$; a matrix $W \in V$ has its four rows in $L$. Call a row
+$x \in L$ \emph{admissible} if it is zero or the representatives of its entries in $\{0, \dots, p-1\}$ add up to $p$, and put
+$r(x) = 1/\prod_j \bar x_j!$ for admissible $x$ and $r(x) = 0$ otherwise. For $s \in L$, $s \ne 0$, let $h$ be the first of the
+coordinates $1, 2, 3$ with $s_h \ne 0$, let $v_s = -\mathbf 1 + 4 e_h \in L$, and let $(h, j, k)$ be a cyclic order of $1, 2, 3$. Put
+\[
+  a_s(x, y) = x + (\mathbf 1_{x = 0} - \mathbf 1_{y = 0})\, v_s, \qquad
+  q_s(a) = (s_h a_j - s_j a_h,\ s_h a_k - s_k a_h) .
+\]
+
+\begin{lemma}\label{lem:row-pairs}
+Let $W \in V$ have rows $x, y, z, w$, and put $s = x + y = -z - w$. If $s = 0$, then $A(W) = 0$. Otherwise
+\[
+  A(W) = -\frac{r(x)\, r(y)\, r(z)\, r(w)}{s_h}\, \det\bigl(q_s(a_s(x,y)),\ q_s(a_{-s}(z,w))\bigr) ,
+\]
+where $v_{-s} = v_s$ and $q_{-s}$ is replaced by $q_s$.
+\end{lemma}
+
+\begin{proof}
+Expanding shows $\det(q_s(a), q_s(b)) = s_h \cdot s \cdot (a \times b)$ for the first three coordinates, so the right side is
+$r(x) r(y) r(z) r(w) \det(a; s; b)$, with the $3 \times 3$ determinant of the first three coordinates of the rows $a = a_s(x,y)$, $s$,
+$b = a_{-s}(z,w)$. Compare with Corollary~\ref{cor:weight-cases}. If a row of $\bar W$ has sum at least $2p$, both sides vanish.
+If $s = 0$, the rows lie in at most two directions and all cofactors vanish; a zero row would force its partner to vanish too. Let
+$s \ne 0$. Without zero rows, $\det(a; s; b) = \det(x; y; z)$ is the cofactor $C_{44}(\bar W)$. If it is nonzero, $W$ has rank $3$, so no
+column of $\bar W$ vanishes, and the column sums of $\bar W$ are four positive multiples of $p$ with total $4p$, hence all equal to $p$;
+this is case (a). With two zero rows, one lies in each pair, both arguments are $\pm v_s$ modulo $s$, and both sides vanish. With
+exactly one zero row the column sums of $\bar W$ are multiples of $p$ with total $3p$, so some column $j$ vanishes; if two vanish,
+the rank is at most one and both sides vanish, and otherwise this is case (b). If the zero row is $x$, then $y = s$, $a = v_s$, and
+$s_j = 0$, so $j \ne h$ and $(v_s)_j = -1$. For $j \le 3$, expanding $\det(v_s; s; z)$ along column $j$ gives
+$(-1)^{1+j}(-1)$ times the $2 \times 2$ minor of $s, z$ in the other two of the columns $1, 2, 3$, which is the formula of case (b);
+for $j = 4$ one adds the first two columns to the third, which becomes $(1, 0, 0)^{\mathsf T}$ because the rows lie in $L$. The other
+positions of the zero row follow from $a_s(y, x) = s - a_s(x, y)$, which changes the sign of both sides, and from exchanging the two
+pairs, which preserves both sides.
+\end{proof}
+
+Now fix four distinct colours $u = (u_0, \dots, u_3)$. In $\mathcal C(u)$ the conditions $\sum_i W_i = 0$ and $\sum_i u_i W_i = 0$ hold row by row.
+For a spatial row index, the four rows of the matrices $W_0, \dots, W_3$ form a \emph{state} $X = (x_0, \dots, x_3) \in L^4$ with
+$\sum_i x_i = \sum_i u_i x_i = 0$; it is determined by $x_0, x_1$ through
+\[
+  x_2 = \alpha x_0 + \beta x_1, \quad x_3 = -(1 + \alpha) x_0 - (1 + \beta) x_1, \qquad
+  \alpha = \frac{u_3 - u_0}{u_2 - u_3}, \quad \beta = \frac{u_3 - u_1}{u_2 - u_3} .
+\]
+Put $r_*(X) = \prod_i r(x_i)$. The four spatial rows are states $X, Y, Z, W$ with $X + Y + Z + W = 0$, which expresses the zero column
+sums. For a state $S = (s_i)$ with all $s_i \ne 0$ let $Q_i = q_{s_i}$ and $v_i = v_{s_i}$, and define the tensors with $16$ components
+\[
+  T_S^{\pm} = \sum_{X + Y = \pm S} r_*(X)\, r_*(Y) \bigotimes_{i=0}^3 Q_i\bigl(x_i + (\mathbf 1_{x_i = 0} - \mathbf 1_{y_i = 0})\, v_i\bigr) ,
+\]
+with the same projections $Q_i$ for both signs.
+
+\begin{proposition}\label{prop:blocks}
+For four distinct colours,
+\[
+  \mathcal C(u) = \sum_S \frac{\sum_{I \in \{0,1\}^4} (-1)^{|I|}\, (T_S^+)_I\, (T_S^-)_{\bar I}}{\prod_i s_{i,h(i)}} ,
+\]
+the sum over the states $S$ with all $s_i \ne 0$, where $\bar I = \mathbf 1 - I$ and $h(i)$ is the pivot of $s_i$.
+\end{proposition}
+
+\begin{proof}
+Group the terms of $\mathcal C(u)$ by $S = X + Y$. By Lemma~\ref{lem:row-pairs}, $\prod_i A(W_i)$ is $\prod_i (-1/s_{i,h(i)})$ times the product of
+the four determinants of $2 \times 2$ matrices, and $\det(q, q') = \sum_{I \in \{0,1\}} (-1)^I q_I q'_{1-I}$. Multiplying out and
+summing over the pairs $X + Y = S$ and $Z + W = -S$ gives the formula; the four signs $-1$ have product $1$. States with some
+$s_i = 0$ contribute nothing by the lemma.
+\end{proof}
+
+Only states with $s_i \ne 0$ and both $s_i$ and $-s_i$ of representative sum at most $2p$ occur, since they are sums of two
+admissible rows. The value of the inner sum over the second colour is unchanged under the $24$ simultaneous permutations of the
+spatial columns, which multiply each $A(W_i)$ by the same sign, and under $S \mapsto -S$, which exchanges the two pairs of rows.
+One may therefore normalise the first colour $s_0$ under these operations and weight it with its orbit length; at $p = 31$ there are
+$590$ such blocks. Exchanging $X$ and $Y$ negates all four projections, since $Q_i(s_i) = 0$, and leaves the tensors unchanged, so each
+unordered pair is counted once with the factor $2$; the diagonal pairs $X = Y = S/2$ contribute nothing, since then the indicators cancel
+and $Q_i(s_i/2) = 0$.
+
+I carried out the computation with two programs. The first evaluates Proposition~\ref{prop:blocks} block by block as described. The
+second uses the same reduction, but evaluates the pairing through $2 \times 2$ minors, with another free colour, the opposite
+orientation of the blocks and the opposite order of the pairs. For $p \le 13$ a third program sums over all six coordinates of the pair
+sum at once. For $7 \le p \le 31$ the first program gives the values of Theorem~\ref{thm:values}, and the second program agrees with it
+in every class for every one of these primes; at $p = 31$, with four threads, it takes about two minutes per class on a laptop. For
+$p = 7, 11, 13$ the third program agrees as well. In addition, $c_7 = 0$ and $c_{11} = 3$ were obtained earlier from the value at the trivial seeds of the form $\mathcal P_{(b,2,3,5)}(A)$
+(Lemma~\ref{lem:trivial-seeds}) by other finite reductions, before the four-colour formula was available. The programs, the class values $\mathcal C(B)$
+for all eight primes and instructions for reproducing the computation are in the repository
+\url{https://github.com/totallyunknown/alon-tarsi-4p} (tag \texttt{alon-tarsi-4p-v1}); the class values are also attached to this
+paper as ancillary files.
+
+By \eqref{eq:cp-classes}, $c_p$ is a weighted sum over the affine classes of four-element subsets of $\F_p$. For $p = 31$
+there are $38$ classes; Table~\ref{tab:classes31}
+lists them with the values $\mathcal C(B)$. The sum of $(24/h_B)\, \mathcal C(B)$ over the table is $11748 = 379 \cdot 31 - 1$, hence
+$c_{31} = 1$ and, by Theorem~\ref{thm:main}, $D_{124}/31^{17} \equiv 864 \equiv 27 \pmod{31}$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrlrr}
+\toprule
+$B$ & $24/h_B$ & $\mathcal C(B)$ & $B$ & $24/h_B$ & $\mathcal C(B)$\\
+\midrule
+$\{0,1,2,28\}$ & $24$ & $17$ & $\{1,3,8,19\}$ & $24$ & $22$\\
+$\{0,1,3,27\}$ & $24$ & $18$ & $\{1,3,12,15\}$ & $24$ & $3$\\
+$\{0,1,4,26\}$ & $24$ & $21$ & $\{1,3,13,14\}$ & $24$ & $0$\\
+$\{0,1,5,25\}$ & $8$ & $15$ & $\{1,3,28,30\}$ & $12$ & $0$\\
+$\{0,1,11,19\}$ & $24$ & $26$ & $\{1,4,6,20\}$ & $24$ & $14$\\
+$\{1,2,3,25\}$ & $24$ & $9$ & $\{1,4,9,17\}$ & $24$ & $26$\\
+$\{1,2,4,24\}$ & $24$ & $5$ & $\{1,4,11,15\}$ & $24$ & $30$\\
+$\{1,2,5,23\}$ & $24$ & $3$ & $\{1,4,27,30\}$ & $12$ & $24$\\
+$\{1,2,6,22\}$ & $24$ & $9$ & $\{1,4,28,29\}$ & $24$ & $19$\\
+$\{1,2,7,21\}$ & $24$ & $22$ & $\{1,5,6,19\}$ & $24$ & $18$\\
+$\{1,2,8,20\}$ & $24$ & $18$ & $\{1,5,26,30\}$ & $12$ & $15$\\
+$\{1,2,9,19\}$ & $24$ & $19$ & $\{1,6,9,15\}$ & $24$ & $23$\\
+$\{1,2,10,18\}$ & $24$ & $20$ & $\{1,6,10,14\}$ & $24$ & $9$\\
+$\{1,2,11,17\}$ & $24$ & $5$ & $\{1,6,27,28\}$ & $24$ & $24$\\
+$\{1,2,13,15\}$ & $24$ & $4$ & $\{1,7,10,13\}$ & $24$ & $15$\\
+$\{1,2,29,30\}$ & $12$ & $27$ & $\{1,7,24,30\}$ & $12$ & $4$\\
+$\{1,3,4,23\}$ & $24$ & $18$ & $\{1,11,20,30\}$ & $12$ & $7$\\
+$\{1,3,5,22\}$ & $24$ & $8$ & $\{1,12,19,30\}$ & $12$ & $16$\\
+$\{1,3,7,20\}$ & $24$ & $6$ & $\{1,14,18,29\}$ & $24$ & $7$\\
+\bottomrule
+\end{tabular}
+\caption{The $38$ classes of four-element subsets $B \subset \F_{31}$ under affine maps, normalised to sum zero, with the
+number $24/h_B$ of ordered pairs $(x, y)$ in \eqref{eq:cp-normalised} that they represent and the value $\mathcal C(B) \bmod 31$.}
+\label{tab:classes31}
+\end{table}
+
+\subsection{Formalisation}\label{subsec:lean}
+
+All numbered statements of Sections~\ref{sec:gram} to~\ref{sec:rem}, and Theorems~\ref{thm:main}, \ref{thm:values},
+\ref{thm:intro-product} and~\ref{thm:intro-blocks} and Corollary~\ref{cor:124}, are formalised in Lean~4 with Mathlib, both at release
+v4.34.0, and checked by the Lean kernel; the formal proofs use only the axioms of propositional extensionality, choice and quotient
+soundness. The formal statements use the coefficient $D_n$ of Section~\ref{sec:introduction} and, for Corollary~\ref{cor:124}, the
+difference $L_n^e - L_n^o$, linked by a formal proof of Janssen's identity.
+
+Two inputs are not formalised. First, the class values $\mathcal C(B)$ of the eight primes of Theorem~\ref{thm:values}, computed as
+described in this section (Table~\ref{tab:classes31} for $p = 31$), enter as explicit hypotheses; from them the formal proof derives the
+multiplicities $24/h_B$, the covering of the ordered pairs $(x, y)$ of \eqref{eq:cp-normalised} by the classes, the values of $c_p$ and of
+$D_{4p}/p^{17}$, and Corollary~\ref{cor:124}. Proposition~\ref{prop:blocks}, the formula that the programs evaluate, is formalised; the
+programs are not. Second, Corollary~\ref{cor:schaper} is formalised for the $p$-adic valuation of the greatest common divisor of the
+numbers $G_s(T)$, and its identification with the $p$-Schaper number is taken from \cite[Proposition~3.6]{Fayers} and \cite[Section~3.2]{Ercan2}; the consequence of
+Corollary~\ref{cor:124} for the orders up to $206$ rests on \cite{AT2p}.
+
+Several formal proofs follow other routes than the text, with the same statements. For example, Theorem~\ref{thm:basis} is proved with a
+triangular pairing matrix instead of the dimension count, the Frobenius root of Lemma~\ref{lem:Q-minors} comes from an exact identity over
+$\Z$, and the double star formula of Theorem~\ref{thm:double-star} is derived on binary arrays of size $d \times d$. The sources are
+in the same repository and are checked with \texttt{lake build}.

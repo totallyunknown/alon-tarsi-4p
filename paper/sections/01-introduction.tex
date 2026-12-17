@@ -1,0 +1,213 @@
+\section{Introduction}\label{sec:introduction}
+
+\subsection{Background}\label{subsec:background}
+
+The sign of a Latin square is the product of the signs of its rows and columns read as permutations, and the
+Alon--Tarsi conjecture \cite{AT} states that for even $n$ the numbers $L_n^e$ and $L_n^o$ of Latin squares of order $n$
+with sign $+1$ and $-1$ differ. With
+\[
+  D_n = [x_{11} x_{12} \cdots x_{nn}] \det(X)^n
+\]
+one has $L_n^e - L_n^o = (-1)^{\binom n2} D_n$ by Janssen's identity \cite[Theorem~3.2]{Janssen}, and the conjecture is
+$D_n \ne 0$ for even $n$. The two counts agree to leading order \cite{Alpoge, CavenaghWanless}, so the conjecture concerns a
+comparatively tiny difference, and the known criteria that decide infinitely many orders are arithmetic. The conjecture is known
+for $n = p \pm 1$ with $p$ an odd prime \cite[Theorem~3.2]{Glynn}, \cite[Theorem~9]{Drisko97}, for $n = p + 3$ and
+$n = p + 5$ for large ranges of primes \cite{AT26}, for ten orders $n = p + 7$ \cite{PartII}, and for $n = 2p$ whenever
+$p \ge 7$ is not a Wolstenholme prime \cite{AT2p}. Together these results settle every even order $n \le 122$, and the
+even orders up to $400$ that remain open are $124$, $208$, $220$, $304$ and $328$ \cite[Corollary~1.2]{AT2p}. The main result of this paper,
+Theorem~\ref{thm:main}, determines the residue of $D_{4p}/p^{17}$ modulo $p$ for every prime $p \ge 7$, and a computation at $p = 31$
+then proves the conjecture at order $124$.
+
+Orders of the form $4p$, such as $124 = 4 \cdot 31$, have been claimed before: the title of a paper of
+Drisko \cite{Drisko98} claims the conjecture for all orders $2^r p$, but, as Stones and Wanless explain
+\cite[p.~7]{SW12}, the passage from $p$ to $2^r p$ relies on a result of Zappa that Glynn found to be unreliable. The orders
+$4p$ are not reached from the orders $2p$ by any known doubling step; the proof below works directly at order $4p$. 
+
+All the criteria mentioned above have the same shape: a power $p^e$ of a prime divides $D_n$, and the residue of $D_n/p^e$
+modulo $p$ is computed and shown to be nonzero (Table~\ref{tab:residues}). The exponent $e$ grows quickly with the number
+of blocks of size $p$. For $n = p \pm 1$ it is at most $2$, for $n = p + m$ it is $3$, and for $n = 2p$ it is $6$. For
+$n = 4p$ it is $17$. A short transport argument shows that $p^{10}$ divides the integers $T!\,[X^T] \det(X)^{4p}$ for all
+tables $T$ of nonnegative integers of order at least $4$ with all row and column sums $4p$ (Section~\ref{sec:gram}); the seven further factors of
+$p$ come from the special structure of the all-ones table (Section~\ref{sec:filter}). 
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccl}
+\toprule
+order $n$ & divisor & residue modulo $p$ & source\\
+\midrule
+$p - 1$ & $1$ & $D_n \equiv 1$ & \cite{Glynn}\\
+$p + 1$ & $p^2$ & $D_n/p^2 \equiv 1$ & \cite{Drisko97}\\
+$p + m$, $m$ odd, $3 \le m < p$ & $p^3$ & $D_n/p^3$, sum of factorials & \cite{AT26, PartI}\\
+$2p$, $p \ge 5$ & $p^6$ & $D_n/p^6 \equiv 5 W_p$ & \cite{AT2p}\\
+$4p$, $p \ge 7$ & $p^{17}$ & $D_n/p^{17} \equiv 864\, c_p$ & Theorem~\ref{thm:main}\\
+\bottomrule
+\end{tabular}
+\caption{$p$-adic divisibility and nonvanishing criteria for families of even orders. Here $p$ is an odd prime, the divisor
+is a power of $p$ that divides $D_n$, and a nonzero residue of $D_n$ divided by it proves $D_n \ne 0$. $W_p$ is the
+Wolstenholme quotient $(\binom{2p}{p} - 2)/p^3$, and $c_p$ is defined in Section~\ref{subsec:results}.}
+\label{tab:residues}
+\end{table}
+
+\subsection{Results}\label{subsec:results}
+
+The residue is built from the coefficients of the $p$-th power of a $4 \times 4$ determinant. Let $Y = (y_{ij})$ be a
+$4 \times 4$ matrix of indeterminates. For a $4 \times 4$ matrix $M$ of nonnegative integers with all row and column sums
+equal to $p$, let
+\[
+  a(M) = [Y^M] \det(Y)^p
+\]
+be the coefficient of $\prod_{i,j} y_{ij}^{M_{ij}}$ in $\det(Y)^p$. Since $\det(Y)^p \equiv \det(y_{ij}^p) \pmod p$, the prime
+$p$ divides $a(M)$ unless $M = pP$ for a permutation matrix $P$. Let $V$ be the space of $4 \times 4$ matrices over $\F_p$
+with all row and column sums zero; it has dimension $9$. For $W \in V$ put
+\[
+  A(W) = \sum_{M} \frac{a(M)}{p} \bmod p ,
+\]
+where $M$ runs over the matrices as above that are not of the form $pP$ and reduce to $W$ modulo $p$. Equivalently, $A(W)$ is the
+sum of the coefficients of the integral polynomial
+\[
+  \Xi_p(Y) = \frac{\det(Y)^p - \det(Y^{[p]})}{p}, \qquad Y^{[p]} = (y_{ij}^p),
+\]
+at all exponent matrices congruent to $W$, reduced modulo $p$: $\Xi_p$ has the coefficient $a(M)/p$ at every $M$ not of the form $pP$ and the
+coefficient $0$ at the matrices $pP$. For
+$u = (u_0, u_1, u_2, u_3) \in \F_p^4$ let
+\[
+  \mathcal C(u) = \sum A(W_0)\, A(W_1)\, A(W_2)\, A(W_3),
+\]
+the sum over all $(W_0, W_1, W_2, W_3) \in V^4$ with $W_0 + W_1 + W_2 + W_3 = 0$ and
+$u_0 W_0 + u_1 W_1 + u_2 W_2 + u_3 W_3 = 0$, and define
+\begin{equation}\label{eq:cp}
+  c_p = \sum_{x, y, z \in \F_p} \mathcal C(0, x, y, z) \in \F_p .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $p \ge 7$ be a prime. Then $p^{17}$ divides $D_{4p}$, and
+\[
+  \frac{D_{4p}}{p^{17}} \equiv 864\, c_p \pmod p .
+\]
+\end{theorem}
+
+The divisibility $p^{17} \mid D_{4p}$ is proved on the way, in Section~\ref{sec:filter}. The constant $864 = 2^5 3^3$ is a unit for $p \ge 7$,
+so the Alon--Tarsi conjecture holds at order $4p$ whenever $c_p \ne 0$. Exchanging the summations in \eqref{eq:cp} gives a description by
+ranks (Section~\ref{subsec:collisions}): $c_p$ is the sum of $\prod_i A(W_i)$ over the quadruples with $W_0 + \cdots + W_3 = 0$ whose span
+has the largest possible dimension $3$.
+
+The sum \eqref{eq:cp} is finite but large: for fixed nonconstant $u$ the conditions leave $p^{18}$ quadruples. It becomes computable for
+small $p$ because $A(W)$ is zero or a single signed cofactor of a $4 \times 4$ or $3 \times 3$ integer matrix built from $W$, divided by a product of factorials (Lemma~\ref{lem:cofactor}
+and Corollary~\ref{cor:weight-cases}), because
+$\mathcal C$ vanishes when two colours coincide and is invariant under the affine group of $\F_p$ (Lemma~\ref{lem:colour-symmetry}), so that
+only the affine classes of the sets $\{0, 1, x, y\}$ matter, and by a reduction to pairs of rows (Section~\ref{sec:computation}). This gives
+the following values.
+
+\begin{theorem}\label{thm:values}
+For the primes $7 \le p \le 31$ the values of $c_p$ and of $D_{4p}/p^{17}$ modulo $p$ are
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+$p$ & $7$ & $11$ & $13$ & $17$ & $19$ & $23$ & $29$ & $31$\\
+\midrule
+$c_p$ & $0$ & $3$ & $11$ & $0$ & $16$ & $7$ & $18$ & $1$\\
+$D_{4p}/p^{17} \bmod p$ & $0$ & $7$ & $1$ & $0$ & $11$ & $22$ & $8$ & $27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+At $p = 31$ the orbits of the sets $\{0, 1, x, y\}$ form $38$ classes, and the computation evaluates $\mathcal C$ once for each
+class. Since $124!\, 123! / 31^7 \equiv 4!\, 3! \equiv 20 \pmod{31}$ by Wilson's theorem, the signed number
+$D_{124}/(124!\, 123!)$ of reduced Latin squares of order $124$ is congruent to $27 \cdot 20^{-1} \cdot 31^{10} \equiv 6 \cdot 31^{10}$
+modulo $31^{11}$.
+
+\begin{corollary}\label{cor:124}
+$D_{124} \equiv 27 \cdot 31^{17} \pmod{31^{18}}$. In particular $v_{31}(D_{124}) = 17$, and the Alon--Tarsi conjecture holds
+at order $124$. Together with \cite[Corollary~1.2]{AT2p}, it holds at every even order $n \le 206$.
+\end{corollary}
+
+Here $v_p(x)$ is the exponent of the largest power of $p$ dividing an integer $x$.
+
+All numbered statements of Sections~\ref{sec:gram} to~\ref{sec:rem}, and Theorem~\ref{thm:main} and Corollary~\ref{cor:124}, are
+formalised in Lean, with two inputs taken from outside the formal proofs (Section~\ref{subsec:lean}): the
+class values computed in Section~\ref{sec:computation} enter the formal proofs of Theorem~\ref{thm:values} and Corollary~\ref{cor:124} as
+explicit hypotheses, and the identification of the common factor with the $p$-Schaper number in Corollary~\ref{cor:schaper} is taken from
+\cite{Fayers, Ercan2}. The consequence for the orders up to $206$ rests on \cite{AT2p}.
+
+The other orders $4p$ in Theorem~\ref{thm:values} were already covered: $28$ and $52$ by Glynn, $44$ and $68$ by Drisko, and
+$76$, $92$ and $116$ by the criterion for $p + 3$. For these orders the theorem adds the exact valuation $v_p(D_{4p}) = 17$ at
+$p = 11, 13, 19, 23, 29$, and $p^{18} \mid D_{4p}$ at $p = 7$ and $p = 17$. The zeros show that Theorem~\ref{thm:main} does
+not decide every order $4p$ by itself. Among the orders $4p$, the first one not covered by any of the results above is
+$428 = 4 \cdot 107$.
+
+
+The proof rests on a structure theorem for cyclic determinant coefficients, which holds for every border $dp$ with $d < p$. For a seed
+$m = (m_j)_{j \in \Z/p}$ of nonnegative integers with sum $dp$ let $C(m)$ be the circulant $p \times p$ table with entries $m_{j-i}$. The
+numbers $C(m)!\, [Y^{C(m)}] \det(Y)^{dp}$ are divisible by $p^{\binom{d+1}{2}}$; let $h_{dp}(m)$ be the quotient modulo $p$, and for the
+moment series $A(u) = \sum_{i=0}^{p-1} X_i u^i/i!$ of seed variables $x_j$, with $X_i = \sum_j j^i x_j$, put
+$P_n(A) = -\frac1n [u^{n-1}]\, A^{p-1} A'$.
+
+\begin{theorem}\label{thm:intro-product}
+Let $p$ be an odd prime and $1 \le d < p$. In $\F_p[x_j : j \in \Z/p]/(x_j^p)$, with the sum over the profiles $m$ with all entries less than $p$,
+\[
+  \sum_m h_{dp}(m)\, \frac{x^m}{m!} = \varepsilon_d\, P_{p-1}(A)\, P_{2(p-1)}(A) \cdots P_{d(p-1)}(A), \qquad
+  \varepsilon_d = (-1)^{\binom d2}\, \frac{(d!)^d}{\bigl(\prod_{j=1}^{d-1} j!\bigr)^2} .
+\]
+\end{theorem}
+
+This is Theorem~\ref{thm:product}. More precisely, the products $P_{p-l_1}(A) \cdots P_{dp-l_d}(A)$ with $1 \le l_1 < \cdots < l_d \le p-1$ form a
+basis of the space of solutions of the lowering equations of Section~\ref{subsec:moments} (Theorem~\ref{thm:basis}), and the cyclic form is
+a nonzero multiple of the unique basis vector of largest weight. The generating function is homogeneous of weight $\binom{d+1}{2}(p-1)$ in the moments, and the same holds,
+in an explicit form, for every border up to $p(p-1)$ (Corollary~\ref{cor:borders}). Two consequences complete the picture of the common
+factor. The transport bound $p^{B_n(s)}$ of Section~\ref{sec:gram} is attained for every order $n$ and every border $s \le p(p-1)$
+(Theorem~\ref{thm:sharp}), which determines the $p$-Schaper numbers of the rectangular partitions with at most $p(p-1)$ rows
+(Corollary~\ref{cor:schaper}), and on every minimal support the normalised coefficients have a universal sum; for instance
+$\sum h_{dp}(m) = \varepsilon_d$ over the profiles with a given support of $d + 1$ elements (Corollary~\ref{cor:support-sums}). Restricted
+to the profiles with index moment $\sum_j j\, m_j = a$, the sum is $\varepsilon_d (\mathbf 1_{a=0} - \binom{d+1}{2})$
+(Corollary~\ref{cor:index-moments}); for $d = 4$ and $a = 0$ this is the source of the constant $864$. The block
+reduction works for all even $d \ge 4$ and gives the following.
+
+\begin{theorem}\label{thm:intro-blocks}
+Let $d \ge 4$ be even and $p > d + 1$ a prime. Then $p^{\binom{d+1}{2} + 2d - 1}$ divides $D_{dp}$, and the residue is a sum over a double
+star with $(d-1)^2$ phases of the cyclic form (Theorem~\ref{thm:double-star}). For $d = 2k \ge 6$ the residue vanishes: $p^{2k^2 + 5k}$ divides $D_{2kp}$ for
+$k \ge 3$ and $p > 2k + 1$.
+\end{theorem}
+
+The phases need the weight $(d-1)^2 (p-1)$, which exceeds $\binom{d+1}{2}(p-1)$ for $d \ge 6$. At
+order $4p$ the cyclic form has exactly one unit of $p - 1$ more than the nine phases need, and on the whole solution space of the lowering
+equations the phase functional is $c_p$ times the coefficient of a single monomial after the projection onto the index moment $0$
+(Theorem~\ref{thm:kernel-functional}); applied to the cyclic form this gives the constant $864$. Section~\ref{sec:rem} writes $c_p$ as $-T_{p-1}/45$ for an integer sequence $T_n$ defined by a fixed power series
+(Proposition~\ref{prop:universal}).
+
+\subsection{Idea and roadmap}\label{subsec:roadmap}
+
+Write a matrix of order $4p$ as three upper blocks and one lower block of $p$ rows, and split its columns into four blocks
+of $p$. Expanding $\det(X)^{4p}$ along the lower block gives a polynomial in the upper $3p \times 4p$ matrix whose coefficients
+are combinations of the integers $T!\,[Y^T] \det(Y)^{4p}$, where $T$ runs over $p \times p$ tables with all row and column sums
+$4p$ and $T! = \prod_{i,j} T_{ij}!$. These integers are divisible by $p^{10}$ (Section~\ref{sec:gram}), and the orderings of the
+rows give one more factor $p$; for the constant table $4J_p$, whose rows are all equal, the extra factor comes from Lemma~\ref{lem:four-J}. Independent cyclic rotations of the three row blocks and the four column blocks act on the
+binary evaluations given by inclusion and exclusion, with stabilisers of dimension at most one on the evaluations that contribute; this gives six further factors
+$p$ and leaves only circulant blocks modulo $p$. In this way $D_{4p}/p^{17}$ becomes a sum over a double star of extractions of the
+cyclic form $H$, the generating function of the numbers $T!\,[Y^T] \det(Y)^{4p}/p^{10}$ for circulant tables $T$.
+
+Section~\ref{sec:gram} proves the transport bound and its consequences for group rings and top coefficients. Section~\ref{sec:gram-form}
+proves the product formula for the cyclic forms of all borders $dp$: they are covariant under multiplication of seeds and satisfy lowering
+equations in the moments, which reduces them to $d + 1$ seed positions, and there a norm reduction on a cyclic covering and an
+interpolation identify them with the product; the sharpness of the transport bound follows. Section~\ref{sec:filter} carries out the block
+reduction for all even $d$ and replaces the binary evaluations by phases. Section~\ref{sec:factorisation} uses one derivation on the
+normalised seeds of the double star to show that the phase functional is constant on the lowering kernel, that only the weights $9(p-1)$
+and $10(p-1)$ contribute, and that at the trivial seeds a form of weight $9(p-1)$ becomes a coefficient of a $4 \times 4$ determinant.
+Section~\ref{sec:colours} expands these coefficients into four colours; the vanishing of the square of the residue weight
+(Lemma~\ref{lem:square-zero}) makes the colour sum divisible by a Vandermonde power, and all coefficients of the quotient with exponents less
+than $p$ are proportional to $c_p$ (Proposition~\ref{prop:Q-coefficients}). The derivation and the projection onto the index moment $0$ then
+give the value on the top form, and $D_{4p}/p^{17} \equiv 864\, c_p$ (Theorem~\ref{thm:kernel-functional}).
+Section~\ref{sec:computation} describes the computation for Theorem~\ref{thm:values}, and Section~\ref{sec:rem} the universal
+sequence, the zeros at $7$ and $17$ and the open questions.
+Figure~\ref{fig:proofmap} shows how the parts fit together.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.92\textwidth}{!}{\input{figures/proofmap}}
+\caption{The structure of the proof. Dashed boxes are further consequences of the results.}
+\label{fig:proofmap}
+\end{figure}
+
+

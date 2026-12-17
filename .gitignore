@@ -1,0 +1,12 @@
+# build artefacts
+.lake/
+build/
+arxiv.tar.gz
+.DS_Store
+# compiled programs of code/
+code/blocks[0-9]*
+code/minors[0-9]*
+code/full
+code/sum_classes
+# internal notes, not published
+tmp/

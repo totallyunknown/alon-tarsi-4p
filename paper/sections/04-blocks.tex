@@ -1,0 +1,343 @@
+\section{The block reduction at orders \texorpdfstring{$dp$}{dp}}\label{sec:filter}
+
+In this section $d \ge 4$ is even, $p > d + 1$ is a prime, $n = dp$, $b = p - 1$, $q = \binom{d+1}{2}$ and
+\[
+  e_d = q + 2d - 1 .
+\]
+The aim is to prove $p^{e_d} \mid D_n$ and to express $D_n/p^{e_d}$ modulo $p$ through the cyclic form $H_{dp}$ of
+Section~\ref{sec:gram-form} (Theorem~\ref{thm:double-star}). The idea is to split the rows of a matrix of order $n$ into $d - 1$ upper
+blocks and one lower block of $p$ rows. The lower block contributes the factor $p^{q+1}$, and a group of cyclic rotations of the
+$(d-1)d$ blocks of size $p \times p$ of the upper part contributes $2d - 2$ more (Figure~\ref{fig:blocks}). For $d = 4$ one has
+$e_4 = 17$; this case is used in Sections~\ref{sec:factorisation} and~\ref{sec:colours}.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/blocks}}
+\caption{The case $d = 4$. Left: a matrix of order $4p$ in blocks of size $p$. Expanding along the lower block row $Y$ gives the factor
+$p^{11}$ (Lemma~\ref{lem:lower}). The rotations $r_i$ of the rows inside the three upper row blocks and $s_j$ of the columns inside the
+four column blocks form $\Gamma = (\Z/p)^7$; their orbits give six more factors $p$, and modulo $p$ only circulant blocks remain. Right:
+the complete bipartite graph on the row blocks and the column blocks of the upper part, with the spanning tree $\mathsf T'$ (solid). The
+binary seeds on the tree are normalised modulo translation, and the six off-tree blocks (dashed) carry the squarefree extraction.}
+\label{fig:blocks}
+\end{figure}
+
+Index the row blocks of the upper part by $1, \dots, d-1$ and the column blocks by $0, \dots, d-1$; the lower block row has the index
+$0$. A \emph{binary seed} is a seed with entries in $\{0,1\}$; it is \emph{constant} if it is $0$ or $(1, \dots, 1)$. A nonconstant binary
+seed has trivial stabiliser under translation, since $p$ is prime. Let $\mathcal B$ be a set of representatives of the nonconstant binary
+seeds modulo translation, and for a binary seed $a$ write $|a| = \bar a$ for its number of ones. For a seed $v$ and indeterminates
+$z = (z_k)_{k \in \Z/p}$ let $\nu(v; z) = \prod_{j \in \Z/p} \sum_{k \in \Z/p} v_{k - j}\, z_k$ be the product of the entries of the vector
+$C(v) z$. Write $h = h_{dp}$ and $H = H_{dp}$ in this section, $H^{\mathrm S}$ for $H$ as a polynomial in the seed variables with all
+exponents less than $p$, and $H^{\mathrm M}$ for its representative in the moments $X_0, \dots, X_b$ with all exponents less than $p$; they
+agree modulo the $p$-th powers of the seed variables.
+
+\subsection{The lower block}\label{subsec:lower}
+
+Let $X$ be a $(d-1)p \times n$ and $Y$ a $p \times n$ matrix of indeterminates, and put
+\[
+  F(X) = [Y^{J}] \det\begin{pmatrix} X \\ Y \end{pmatrix}^{n} ,
+\]
+where $J$ is the all-ones matrix of the size of $Y$. Then $D_n = [X^J] F(X)$. For an $n \times p$ matrix $L$ and a row
+profile $m \in \Z_{\ge 0}^p$ with $|m| = n$ let
+\[
+  a_m(L) = [z^m] \prod_{j=1}^{n} \sum_{i=1}^p L_{ji} z_i ,
+\]
+and for formal variables $(a_m)_m$ let
+\[
+  U(a) = \sum_T G_n(T) \prod_{i=1}^p a_{T_i} ,
+\]
+the sum over all regular $p \times p$ tables $T$ with border $n$, where $T_i$ is the $i$-th row of $T$.
+
+\begin{lemma}\label{lem:lower}
+With $F$, $a_m(L)$ and $U$ as above, the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item $U(a(L)) = [Y^J] \det(YL)^n$.
+\item If $X = [B \mid C_0]$ with $B$ of size $(d-1)p \times (d-1)p$, then over the ring with $\det B$ inverted
+$F(X) = \det(B)^n\, U(a(L))$ with $L = \binom{-B^{-1} C_0}{I_p}$.
+\item As a polynomial in the variables $a_m$, $U$ has all coefficients divisible by $p^{q+1}$, and $p^{q+1}$ divides every
+coefficient of $F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Expand $\det(YL)^n = \sum_T ([Z^T] \det(Z)^n) \prod_{i,k} (YL)_{ik}^{T_{ik}}$. In row $i$ the coefficient of
+$\prod_j y_{ij}$ in $\prod_k (\sum_j y_{ij} L_{jk})^{T_{ik}}$ is $T_i!\, a_{T_i}(L)$: one distributes the $n$ indices $j$ to the
+factors, $T_{ik}$ of them to the factor $k$, and the orderings within each factor give $\prod_k T_{ik}!$. Since
+$T! = \prod_i T_i!$, the claim follows.
+
+(b) By the Schur complement, $\det \binom{B \;\, C_0}{Y_1 \; Y_2} = \det(B) \det(Y_2 - Y_1 B^{-1} C_0) = \det(B) \det(YL)$
+for $Y = [Y_1 \mid Y_2]$. Raise to the power $n$, extract $[Y^J]$ and use (a).
+
+(c) The coefficient of a monomial $\prod_i a_{T_i}$ in $U$ is the number of distinct orderings of the rows of $T$ times
+$G_n(T)$, since permuting the rows does not change $G_n(T)$ for even $n$. By Corollary~\ref{cor:content}, $p^q$ divides
+$G_n(T)$. If the rows of $T$ are not all equal, the number of orderings is a multinomial coefficient $p!/\prod \mu!$ with all
+multiplicities $\mu < p$, hence divisible by $p$. If all rows are equal, then each row has column sums $n/p = d$ in every
+column, so $T = dJ_p$, and Lemma~\ref{lem:four-J} gives $p^{q+1}$. For $F$, (b) shows that $\det(B)^k F \in p^{q+1}\Z[X]$ for
+some $k$, because the entries of $L$ lie in $\Z[X][\det(B)^{-1}]$. Since $\det(B)$ is a primitive polynomial, Gauss's lemma
+gives $F \in p^{q+1} \Z[X]$.
+\end{proof}
+
+\subsection{Rotations of the upper blocks}\label{subsec:rotations}
+
+The upper part $X$ consists of the $(d-1)d$ blocks $X_{ij}$, $1 \le i \le d-1$, $0 \le j \le d-1$. The monomial $X^J$ has degree $p^2$
+in the entries of each block. Let $\Pi$ be the projection of polynomials in $X$ onto the terms of degree exactly $p^2$ in each block,
+and let $\Phi = \Pi(F)/p^{q+1}$, a polynomial with integer coefficients by Lemma~\ref{lem:lower}(c). Then $D_n/p^{q+1} = [X^J] \Phi$.
+
+\begin{lemma}\label{lem:rank-one}
+If some block of a matrix $X$ has rank at most one, then $\Phi(X) = 0$.
+\end{lemma}
+
+\begin{proof}
+Laplace expansion of $\det\binom XY$ along the rows of $X$ shows that $F$ is a linear combination of products of $n$ maximal
+minors of $X$. Multiply each block $X_{ij}$ by its own scalar $\lambda_{ij}$. Then $\Phi(X)$ is the coefficient of
+$\prod \lambda_{ij}^{p^2}$ in $F/p^{q+1}$ evaluated at the scaled matrix. If $X_{ij}$ has rank at most one, every maximal minor of
+the scaled matrix has degree at most one in $\lambda_{ij}$, since the scaled entries form a matrix of rank at most one
+inside the minor. Hence $F$ has degree at most $n = dp < p^2$ in $\lambda_{ij}$, and the coefficient vanishes.
+\end{proof}
+
+\begin{proposition}\label{prop:p17}
+$p^{e_d}$ divides $D_n$.
+\end{proposition}
+
+\begin{proof}
+The polynomial $\Phi$ is homogeneous of degree $(d-1)d\, p^2$, which is the number of entries of $X$ and even. For a polynomial $P$ of
+degree at most $r$ in $r$ variables one has $[x_1 \cdots x_r] P = \sum_{x \in \{0,1\}^r} (-1)^{r - |x|} P(x)$, because the sum
+annihilates every monomial that misses a variable. Hence
+\begin{equation}\label{eq:binary}
+  \frac{D_n}{p^{q+1}} = \sum_{X \in \{0,1\}^{(d-1)p \times n}} (-1)^{|X|}\, \Phi(X) ,
+\end{equation}
+where $|X|$ is the number of ones. Let the group $\Gamma = (\Z/p)^{2d-1}$ act on $(0,1)$-matrices by cyclic rotation of the rows
+inside each of the $d - 1$ row blocks and of the columns inside each of the $d$ column blocks. Permuting the rows of $X$
+changes $\det\binom XY^n$ by $(\pm 1)^n = 1$, and permuting the columns of $X$ and $Y$ together fixes $Y^J$; both respect the
+blocks. Hence $\Phi$ and $|X|$ are constant on $\Gamma$-orbits.
+
+Let $X$ be binary with $\Phi(X) \ne 0$, and let $g = (r_1, \dots, r_{d-1}; s_0, \dots, s_{d-1}) \in \Gamma$ be a nonzero element
+fixing $X$. If some coordinate of $g$ is zero, there is a block $X_{ij}$ for which exactly one of $r_i$, $s_j$ is nonzero.
+That block is then invariant under a nontrivial rotation of its columns alone, or of its rows alone; since $p$ is prime, its
+rows, or its columns, are constant, and it has rank at most one. This contradicts Lemma~\ref{lem:rank-one}. Thus every
+nonzero element of the stabiliser has all coordinates nonzero. A subgroup of dimension two would contain a nonzero
+element with a zero coordinate, so the stabiliser has order $1$ or $p$, and the orbit of $X$ has $p^{2d-1}$ or $p^{2d-2}$ elements.
+Grouping \eqref{eq:binary} by orbits shows $p^{2d-2} \mid D_n/p^{q+1}$.
+\end{proof}
+
+Modulo $p$, only the orbits whose stabiliser is a line $\ell \subset \Gamma$ with all coordinates nonzero remain:
+\[
+  \frac{D_n}{p^{e_d}} \equiv \sum_{\ell} \sum_{O} (-1)^{|X_O|}\, \Phi(X_O) \pmod p ,
+\]
+where $O$ runs over the orbits with stabiliser $\ell$ and $X_O \in O$. There are $(p-1)^{2d-2}$ such lines. Multiplying the row
+indices of the $i$-th row block by a unit $\rho_i$ and the column indices of the $j$-th column block by a unit $\sigma_j$
+permutes rows and columns inside the blocks, preserves $\Phi$ and $|X|$, and maps the orbits with stabiliser $\ell$
+bijectively to those with stabiliser $\ell'$, for suitable choices, between any two such lines. All lines therefore give the
+same inner sum, and $(p-1)^{2d-2} \equiv 1$. It suffices to take the line spanned by $(1, \dots, 1)$. A $(0,1)$-matrix fixed by it is
+invariant under the simultaneous rotation of all row and column indices, so each block is a circulant: $X = (C(x_{ij}))$ with
+binary seeds $x_{ij}$.
+
+The group $\Gamma/\ell$ acts on these matrices by translating the seed $x_{ij}$ by $s_j - r_i$. Let $\mathsf T'$ be the spanning tree of
+the complete bipartite graph $K_{d-1,d}$ on the row blocks and column blocks with the $2d - 2$ edges $(i, 0)$, $1 \le i \le d-1$, and
+$(1, j)$, $1 \le j \le d - 1$. The differences $s_j - r_i$ on the tree edges determine $(r, s)$ modulo $\ell$, so translating the tree
+seeds independently describes the action of $\Gamma/\ell$. By Lemma~\ref{lem:rank-one} only matrices whose seeds are all nonconstant
+contribute, and a nonconstant seed has trivial stabiliser. Hence each relevant orbit has exactly one representative with
+$x_e = a_e \in \mathcal B$ for $e \in \mathsf T'$, while the $(d-1)(d-2)$ seeds $x_{ij}$ with $i \ge 2$, $j \ge 1$ are arbitrary binary
+seeds. Allowing constant seeds there adds only zero terms. Thus
+\begin{equation}\label{eq:tree-sum}
+  \frac{D_n}{p^{e_d}} \equiv \sum_{a \in \mathcal B^{\mathsf T'}} \; \sum_{y} (-1)^{|X|}\, \Phi(X(a, y)) \pmod p ,
+\end{equation}
+where $y$ runs over the binary seeds of the off-tree blocks and $X(a, y)$ is the block circulant matrix with these seeds.
+
+\subsection{The Frobenius root}\label{subsec:frobenius}
+
+On block circulant matrices $X = (C(x_{ij}))$, consider $F/p^{q+1}$ as a polynomial in the seed entries $x_{ij,k}$. Write
+$F/p^{q+1} = \sum_E f_E X^E$ with exponent matrices $E$. The simultaneous rotation of all row and column indices permutes the
+$E$, fixes the $f_E$, and does not change the image of $X^E$ in the seed variables. Orbits of length $p$ therefore cancel
+modulo $p$. A fixed $E$ is itself block circulant, $E = (C(m_{ij}))$, and $X^E$ becomes $\prod x_{ij}^{p\, m_{ij}}$ in the
+multi-index notation for seeds. Hence
+\[
+  (F/p^{q+1})\bigl((C(x_{ij}))\bigr) \equiv Q(x)^p \pmod p, \qquad Q(x) = \sum_{m} f_{(C(m_{ij}))}\, x^{m} ,
+\]
+by the Frobenius congruence $(\sum c_k u_k)^p \equiv \sum c_k u_k^p$ for integers $c_k$. The projection $\Pi$ corresponds to the
+part of $Q$ of degree $p$ in each seed. At binary points $Q(x)^p \equiv Q(x)$. The exponent matrices of $F$ have row sums $n = dp$
+and column sums $n - p = (d-1)p$, so each block row of $Q$ has degree $dp$ and each block column degree $(d-1)p$.
+
+Now fix $a \in \mathcal B^{\mathsf T'}$ and sum \eqref{eq:tree-sum} over the off-tree seeds $y$. The part of $Q$ of degree $p$ in
+each seed has degree $(d-1)(d-2)p$ in the $(d-1)(d-2)p$ variables $y_{ij,k}$, so by the inclusion and exclusion identity above, and since
+$(-1)^{|X|} = (-1)^{p(|a| + |y|)} = (-1)^{|a| + |y|}$ with $|a| = \sum_e |a_e|$, the sum over $y$ extracts the coefficient of
+$Y_* = \prod_{i \ge 2,\, j \ge 1} \prod_k y_{ij,k}$ with sign $(-1)^{|a|}$. Once each off-tree seed has degree $p$, the border
+conditions force degree $p$ on every tree edge: in column block $j \ge 1$ the seed $x_{1j}$ has degree $(d-1)p - (d-2)p = p$, and then
+in row block $i$ the seed $x_{i0}$ has degree $dp - (d-1)p = p$. The projection can therefore be dropped, and
+\begin{equation}\label{eq:Y-extraction}
+  \frac{D_n}{p^{e_d}} \equiv \sum_{a \in \mathcal B^{\mathsf T'}} (-1)^{|a|}\, [Y_*]\, Q(a, y) \pmod p .
+\end{equation}
+
+It remains to compute $Q$ from the lower block. Let $x = (x_{ij})$ be the $(d-1) \times d$ matrix of upper seeds, over the group algebra
+$\mathsf A$, and let $\ell_j \in \mathsf A$, $0 \le j \le d-1$, be its signed maximal minors, so that the expansion of a $d \times d$
+determinant along a further row of seeds $y_0, \dots, y_{d-1}$ is $\sum_j y_j \ell_j$. Put $P_\ell(z) = \prod_{j=0}^{d-1} \nu(\ell_j; z)$.
+
+\begin{lemma}\label{lem:Q-minors}
+As a polynomial identity in the upper seeds,
+\[
+  Q = - \sum_{[m]} h(m)\, [z^m] P_\ell(z) + \eta \prod_j \bar\ell_j^{\,p} ,
+\]
+where $[m]$ runs over the translation classes of nonconstant profiles with border $n$ and $\eta = G_n(dJ_p)/p^{q+1} \bmod p$.
+\end{lemma}
+
+\begin{proof}
+The block column $L_\ell = (C(\ell_j))_j$ satisfies $X L_\ell = 0$ by Cramer's rule, so on the chart where the minor $\ell_{d-1}$ of the
+first $d - 1$ column blocks is invertible, $L_\ell = L\, C(\ell_{d-1})$ with $L$ as in Lemma~\ref{lem:lower}(b). By Lemma~\ref{lem:lower}(a),
+$U(a(L C(\ell_{d-1}))) = \det C(\ell_{d-1})^n\, U(a(L))$, and $\det C(\ell_{d-1}) \equiv \bar\ell_{d-1}^{\,p}$ by \eqref{eq:circ-det}, which up to
+sign is the factor $\det(B)$ of Lemma~\ref{lem:lower}(b). As $n$ is even, the reduction of $F/p^{q+1}$ at the upper seeds is
+$(U/p^{q+1})(a(L_\ell))$, and $a_m(L_\ell) = [z^m] P_\ell(z)$, since the rows of $C(\ell_j)$ give the factor $\nu(\ell_j; z)$.
+
+Group the monomials $\prod_i a_{T_i}$ of $U/p^{q+1}$ by the multiset of rows of $T$. A simultaneous rotation of the columns of
+$T$ permutes these multisets, preserves their coefficients, and after the substitution $a_m = a_m(L_\ell)$ preserves the
+monomials, because $a_m(L_\ell)$ is invariant under translation of $m$. Multisets in orbits of length $p$ cancel modulo $p$. A fixed
+multiset of $p$ rows consists either of one full translation class of a nonconstant profile $m$, or of $p$ copies of a constant profile,
+which must be $d \cdot \mathbf 1$. In the first case $T$ is $C(m)$ up to the order of the rows, there are $p!$ orderings, and the coefficient is
+$p!\, G_n(C(m))/p^{q+1} \equiv (p-1)!\, h(m) \equiv -h(m)$. In the second case $T = dJ_p$, and the coefficient is $\eta$. Therefore the
+reduction is $-\sum_{[m]} h(m)\, a_m(L_\ell)^p + \eta\, a_{d\mathbf 1}(L_\ell)^p$, which is the $p$-th power of the claimed expression by the
+Frobenius congruence; here profiles with an entry at least $p$ have $h(m) = 0$. In $a_{d\mathbf 1}(L_\ell)$ the rotation of the indices cancels
+all choices except those with a constant offset in each factor $\nu(\ell_j; z)$, which gives $\prod_j \bar\ell_j^{\,p}$. In a field of
+characteristic $p$ the Frobenius map is injective, and both sides are polynomials, so the identity holds without the chart.
+\end{proof}
+
+\subsection{The double star and the phases}\label{subsec:double-star}
+
+Index the rows and columns of a $d \times d$ matrix by $0, \dots, d-1$. Let $\mathsf T$ be the set of the $2d - 1$ positions in row $0$
+or column $0$, and $\mathsf U = \{1, \dots, d-1\}^2$ the other $(d-1)^2$; $\mathsf T$ is a spanning tree of the complete bipartite graph on
+the rows and columns, a \emph{double star} (Figure~\ref{fig:doublestar}).
+
+\begin{figure}[ht]
+\centering
+\input{figures/doublestar}
+\caption{The double star $\mathsf T$ (shaded) and the nine positions of $\mathsf U$ for $d = 4$. In Theorem~\ref{thm:double-star} the
+positions of $\mathsf T$ carry normalised seeds and those of $\mathsf U$ the phases $r_e$.}
+\label{fig:doublestar}
+\end{figure}
+
+For $a \in \mathcal B$ put $B_a = a/|a|$, a seed with augmentation $1$, and $w(a) = (-1)^{|a|} |a|$. Then
+$\sum_{a \in \mathcal B} w(a) = \sum_{k=1}^{b} (-1)^k k \binom pk/p = \sum_{k=1}^b (-1)^k \binom{b}{k-1} = 1$. For normalised seeds $(B_e)$ on the
+$d^2$ positions, scalar variables $(y_e)$, phases $r \in \F_p^{\mathsf U}$, extended by $r_e = 0$ on $\mathsf T$, and a form $G$ of degree
+$dp$ in the moments, let
+\[
+  \mathcal F_G((B_e)) = \sum_{r \in \F_p^{\mathsf U}} [y^p]\, G\bigl(\det\nolimits_{\mathsf A} (y_e\, \delta_{r_e} B_e)\bigr) ,
+\]
+where $\delta_r$ is the seed with a single $1$ at $r$, $[y^p]$ extracts the coefficient of $\prod_e y_e^p$, and $G$ is evaluated at the
+moment vector of the seed.
+
+\begin{lemma}\label{lem:representatives}
+$\mathcal F_G((B_e))$ does not depend on the representative of $G$ modulo the $p$-th powers of the moments.
+\end{lemma}
+
+\begin{proof}
+Two representatives differ by an element of the ideal generated by the $p$-th powers of the components $D_k$ of the argument. Modulo $p$,
+$D_k^p$ is a signed sum over permutations $\sigma$ of terms $y_\sigma^p\, (B_\sigma)_{k - \sum_{e \in \sigma} r_e}^p$, with
+$y_\sigma = \prod_{e \in \sigma} y_e$ and $B_\sigma$ the product of the $B_e$, $e \in \sigma$. Since $[y^p]$ asks for degree exactly $p$ in each
+$y_e$, the cofactor of $y_\sigma^p$ does not involve the positions of $\sigma$. A permutation has at least $d - 2 \ge 2$ positions in
+$\mathsf U$, and the phases there occur only through their sum; the sum over these phases is then a multiple of $p$.
+\end{proof}
+
+\begin{theorem}\label{thm:double-star}
+Let $d \ge 4$ be even and $p > d + 1$ a prime. Then $p^{e_d}$ divides $D_{dp}$, and
+\[
+  \frac{D_{dp}}{p^{e_d}} \equiv - \sum_{(a_e) \in \mathcal B^{d^2}} \Bigl(\prod_e w(a_e)\Bigr)\, \mathcal F_H\bigl((B_{a_e})\bigr) \pmod p .
+\]
+\end{theorem}
+
+\begin{proof}
+The divisibility is Proposition~\ref{prop:p17}. Let the upper row blocks be the rows $1, \dots, d-1$ of a $d \times d$ matrix $M$ over
+$\mathsf A$ and the column blocks its columns. As in \eqref{eq:Y-extraction}, the positions of the tree $\mathsf T'$ carry the seeds
+$a_e \in \mathcal B$ and the off-tree positions $(i, j)$, $i \ge 2$, $j \ge 1$, carry independent seeds of variables. Let row $0$ consist
+of seeds $y_0, \dots, y_{d-1}$ of variables, with $Y_0 = \prod_{j,k} y_{j,k}$; then $\det_{\mathsf A} M = \sum_j y_j \ell_j$.
+
+\emph{Step 1.} The monomials $x^m$ with $h(m) \ne 0$ lie in free translation orbits, since the only constant profile $d \cdot \mathbf 1$ has
+$h = 0$ by Lemma~\ref{lem:four-J}. Choose one monomial in each orbit, let $F_1$ be the sum of the chosen terms $h(m) x^m/m!$, rewrite it in
+the moments and reduce it modulo the $X_i^p$. Then $F_1$ has degree at most $b$ in $X_b$, and $\mathcal T F_1 = H^{\mathrm S}$ modulo the
+$x_k^p$, where $\mathcal T$ is the sum of the $p$ translations of the seed $x$. Distributing the $dp$ variables $y_{j,k}$ to the
+components of the seed $\sum_j y_j \ell_j$ gives
+\[
+  [Y_0]\, F_1\Bigl(\sum_j y_j \ell_j\Bigr) = \sum_m m!\, [x^m] F_1 \cdot [z^m] P_\ell(z) = \sum_{[m]} h(m)\, [z^m] P_\ell(z),
+\]
+since the factorials kill all exponents at least $p$ and $[z^m] P_\ell$ is constant on translation orbits. By Lemma~\ref{lem:Q-minors},
+$Q \equiv -[Y_0]\, F_1(\det_{\mathsf A} M) + \eta \prod_j \bar\ell_j^{\,p}$. The last term is a $p$-th power in the upper seeds and is killed by
+the squarefree extraction on the off-tree positions. With \eqref{eq:Y-extraction},
+\[
+  \frac{D_n}{p^{e_d}} \equiv - \sum_{a \in \mathcal B^{\mathsf T'}} (-1)^{|a|}\, [Y_*]\, [Y_0]\, F_1(\det\nolimits_{\mathsf A} M) .
+\]
+
+\emph{Step 2.} Add the position $(0,0)$ to the tree; the new tree consists of row $1$ and column $0$. Extract squarefree on the
+$(d-1)^2$ positions outside it, and let $g$ be what remains as a polynomial in the seed $y_0 = a_{00}$. It is homogeneous of degree $p$,
+since row $0$ has total degree $dp$ and its other $d - 1$ seeds have degree $p$ each. Moreover $g(\mathbf 1) = 0$: replacing $y_0$ by
+$y_0 + t\mathbf 1$ adds $t \bar\ell_0 \mathbf 1$ to $\det_{\mathsf A} M$, which changes only the moment $X_b$, and $F_1$ has degree at most $b$
+in $X_b$, so the coefficient of $t^p$, which is $g(\mathbf 1)$, vanishes. By inclusion and exclusion,
+$-[y_0^{\mathbf 1}]\, g = \sum_{a} (-1)^{|a|} g(a)$ over the nonconstant binary seeds $a$. A common translation of the $d$ seeds of row $0$
+preserves the squarefree extractions already made and translates $\det_{\mathsf A} M$; grouping the sum by translation orbits therefore
+replaces $F_1$ by $\mathcal T F_1$ and keeps one representative $a_{00} \in \mathcal B$ per orbit.
+
+\emph{Step 3.} The difference between $\mathcal T F_1$ and $H^{\mathrm S}$, or $H^{\mathrm M}$, lies in the ideal generated by the
+$p$-th powers of the components of $\det_{\mathsf A} M$. By the Frobenius congruence each term of such a $p$-th power contains $p$-th powers
+of variables on all $d$ positions of a permutation. A permutation meets row $1$ and column $0$ in at most two positions, so it has at least
+$d - 2 \ge 2$ positions among those that are extracted squarefree, and the term does not contribute. Exchanging the rows $0$ and $1$ changes
+$\det_{\mathsf A} M$ by a sign, which $H$ does not see since its degree $dp$ is even. After the exchange the extracted positions are those of $\mathsf U$; let $Z_*$ be the product of all variables of the seeds on
+$\mathsf U$. This gives the binary double star formula
+\[
+  \frac{D_{dp}}{p^{e_d}} \equiv \sum_{(a_e)_{e \in \mathsf T} \in \mathcal B^{\mathsf T}} (-1)^{\sum_{e \in \mathsf T} |a_e|}\,
+  [Z_*]\, H^{\mathrm S}(\det\nolimits_{\mathsf A} M) \pmod p ,
+\]
+with $\mathsf T$ the double star of row $0$ and column $0$, and the same holds with $H^{\mathrm M}$ in place of $H^{\mathrm S}$.
+
+\emph{Step 4: phases.} Insert the projection onto the terms of degree exactly $p$ in each of the $d^2$ seeds, for all positions at once;
+with all squarefree extractions present this does not change the coefficient, by the border conditions. After the squarefree extraction
+on $\mathsf U$, the polynomial in the tree seeds is invariant under separate translation of each tree seed and homogeneous of degree $p$
+in it, so $(-1)^{|a|} \Phi(a) = (-1)^{|a|} |a|^p \Phi(B_a) = w(a)\, \Phi(B_a)$ on each
+tree position. On a position $e \in \mathsf U$ the squarefree extraction of a polynomial $\Psi$ homogeneous of degree $p$ in the seed $a_e$ is
+$-\sum_{a} (-1)^{|a|} \Psi(a)$ over all binary seeds. The empty seed gives zero. Before these extractions are replaced, switch to $H^{\mathrm M}$, which is allowed by
+Step~3 while all of them are present, and keep $H^{\mathrm M}$ during the replacement. For the full seed $\Psi(\mathbf 1) = 0$ as in Step~2,
+since $H^{\mathrm M}$ has degree at most $b$ in $X_b$ and the projection keeps $\Psi$ homogeneous of degree $p$ in $a_e$. Every other binary seed is
+$\delta_r \cdot |a|\, B_a$ for exactly one phase $r$ and one $a \in \mathcal B$, which turns the binary sum into the weighted sum over
+$\mathcal B$ together with the sum over the phase $r_e$. The $(d-1)^2$ positions of $\mathsf U$ give the sign $(-1)^{(d-1)^2} = -1$. Finally
+switch back to $H^{\mathrm S}$ by Lemma~\ref{lem:representatives}.
+\end{proof}
+
+The phases only see weights. Let $z_{e,j} = X_j(B_e)$, $1 \le j \le b$, be the moments of the normalised seeds; together with
+$X_0(B_e) = 1$ they are coordinates on the normalised seeds. The seed $\delta_r$ has the moments $r^i$, and $E(u) = \sum_{k \le b} u^k/k!$
+satisfies $E(ru)E(tu) \equiv E((r+t)u)$ modulo $u^p$, so in scaled moments the product of seeds is the product of truncated power series.
+Hence the moment series $\sum_j X_j u^j/j!$ of $\det_{\mathsf A}(y_e \delta_{r_e} B_e)$ is
+$\det(y_e E(r_e u) \hat B_e(u))$ modulo $u^p$, with $\hat B_e(u) = \sum_j z_{e,j} u^j/j!$. Give $r_e$ and $z_{e,j}$ the weights $1$ and $j$.
+
+\begin{lemma}\label{lem:phase-weights}
+If $G$ has weight $w$, then $\mathcal F_G$ is a polynomial in the $z_{e,j}$ whose monomials have weights $w - mb$ with
+$m \ge (d-1)^2$.
+\end{lemma}
+
+\begin{proof}
+By the formula for the moment series, $G$ of the moment vector is a polynomial in the $y_e$, $r_e$ and $z_{e,j}$ whose monomials have
+weight $w$ in the $r_e$ and $z_{e,j}$. Since $\sum_{r \in \F_p} r^k$ is $-1$ for positive $k$ divisible by $b$ and $0$ otherwise, a monomial
+survives the sum over the $(d-1)^2$ phases only if every phase has a positive exponent divisible by $b$.
+\end{proof}
+
+\begin{corollary}\label{cor:2kp}
+Let $k \ge 3$ and $p > 2k + 1$. Then $p^{2k^2 + 5k}$ divides $D_{2kp}$.
+\end{corollary}
+
+\begin{proof}
+Let $d = 2k \ge 6$; then $e_d = k(2k+1) + 4k - 1 = 2k^2 + 5k - 1$. By Theorem~\ref{thm:product}, $H$ has weight $\binom{d+1}{2} b$, and
+$\binom{d+1}{2} < (d-1)^2$ for $d \ge 6$. By Lemma~\ref{lem:phase-weights}, $\mathcal F_H = 0$, so
+$D_{dp}/p^{e_d} \equiv 0 \pmod p$ by Theorem~\ref{thm:double-star}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+blocks $d$ & $2$ & $4$ & $6$ & $8$ & $10$\\
+\midrule
+weight of $H_{dp}$, in units of $b$ & $3$ & $10$ & $21$ & $36$ & $55$\\
+weight needed by the phases & $1$ & $9$ & $25$ & $49$ & $81$\\
+\bottomrule
+\end{tabular}
+\caption{Available and needed weight at the orders $dp$. The column $d = 2$ is listed for comparison only; the block reduction of this
+section assumes $d \ge 4$.}
+\label{tab:weights}
+\end{table}
+
+Table~\ref{tab:weights} compares the two weights. At $d = 4$ the cyclic form has exactly one unit of $b$ more than the phases need, which
+is why the first residue at $4p$ is a single coefficient (Section~\ref{sec:factorisation}). For $d \ge 6$ every term dies.

@@ -1,0 +1,85 @@
+\section{The universal sequence and open problems}\label{sec:rem}
+
+\subsection{A universal sequence}\label{subsec:universal}
+
+The residue $c_p$ can be written as a coefficient of a fixed power series, in which $p$ enters only through the exponents. Let
+$Y = (y_{ij})$ and $R = (r_{ij})$ be $3 \times 3$ matrices of variables, and put
+\[
+  g(t) = \det_{1 \le i, j \le 3} \bigl(y_{ij}\, e^{t r_{ij}} - 1\bigr), \qquad
+  \Psi = g(0)\, g(a)\, g(c)\, g(d), \qquad \Theta = g'(0)\, g'(a)\, g'(c)\, g'(d)
+\]
+with three further variables $a, c, d$. For $n \ge 1$ let
+\[
+  T_n = (n!)^9 \Bigl[\prod_{i,j} y_{ij}^{n+1} r_{ij}^n \cdot a^{2n-1} c^{3n-1} d^{4n-2}\Bigr]\, \Theta\, \Psi^n .
+\]
+
+\begin{proposition}\label{prop:universal}
+The numbers $T_n$ are integers, and for every prime $p \ge 7$
+\[
+  c_p \equiv -\frac{T_{p-1}}{45}, \qquad \frac{D_{4p}}{p^{17}} \equiv -\frac{96}{5}\, T_{p-1} \pmod p .
+\]
+\end{proposition}
+
+\begin{proof}
+The variable $r_{ij}$ enters $\Theta \Psi^n$ only through the factors $e^{t r_{ij}}$ and their derivatives in $t$. In the coefficient of
+$r_{ij}^n$ the denominators are therefore products $\prod_l k_l!$ with $\sum_l k_l \le n$, which divide $n!$; this gives $T_n \in \Z$.
+
+Let $n = b$ and $\Gamma_p = T_b/(b!)^9 \equiv -T_b$. Each $r_{ij}$ has total degree $b < p$ in the extracted monomial, so $\Gamma_p$ is a
+$p$-integral rational number whose reduction does not change if $e^z$ is replaced by $E(z) = \sum_{k \le b} z^k/k!$. Let $g_E$ be $g$ with this
+replacement, a polynomial in $t$, and $\mathcal N(t) = g_E(t)^b g_E'(t)$; then $\Gamma_p \equiv [\prod y_{ij}^p r_{ij}^b\, a^{2b-1} c^{3b-1}
+d^{4b-2}]\, \mathcal N(0) \mathcal N(a) \mathcal N(c) \mathcal N(d)$. Let $\Omega = \mathcal P_{(b,2,3,5)}(A) = P_1(A) P_{2b}(A) P_{3b}(A) P_{4b-1}(A)$, a form of weight $9b$ in $\mathcal K_4$. By the definition of
+the $P_n$ with $n = 1, 2b, 3b, 4b - 1$, whose product is congruent to $-30$, one has $\Omega(A) = -\frac1{30} [u_1^{2b-1} u_2^{3b-1} u_3^{4b-2}]\, \mathcal N_A(0) \mathcal N_A(u_1) \mathcal N_A(u_2)
+\mathcal N_A(u_3)$ for every polynomial $A$ with nilpotent coefficients, where $\mathcal N_A = A^b A'$.
+
+Pass to the $4 \times 4$ setting of Section~\ref{subsec:descent}, with $f(t) = \det(Y_e E(t r_e))$ as a polynomial in $t$; by the Schur
+complement at the corner it corresponds to $g_E$. Let $\Phi = \mathcal R \Omega^{\mathrm M}(X)$ and let $\Phi'$ be $\mathcal R$ applied to the
+expression above with $A = f$. In $\F_p[Y, r]/((\det Y)^p, r_e^p)$ all coefficients of $f$ have vanishing $p$-th powers and
+$f \equiv \sum_j X_j t^j/j!$ modulo $t^p$, so $\Phi \equiv \Phi'$ there by Lemma~\ref{lem:invariance}(c); after the extraction $\mathcal R$ the
+difference is a multiple of $(\det Y)^p$. Both satisfy the hypothesis of Lemma~\ref{lem:extraction}, so
+$[\prod_e Y_e^p]\, \Phi = [\prod_e Y_e^p]\, \Phi' = -\Gamma_p/30$. By Lemma~\ref{lem:neutral} and \eqref{eq:weight-9b} with
+$\Delta(b, 2, 3, 5) \equiv \Delta(-1, 2, 3, 5) = 432$, $[\prod_e Y_e^p]\, \Phi = \tau \mathcal R\, \Omega(X) = -\frac32 c_p$, so $\Gamma_p = 45\, c_p$,
+and the second congruence follows from Theorem~\ref{thm:main}, since $864/45 = 96/5$.
+\end{proof}
+
+
+In the form of a constant term, $c_p \equiv \frac1{45} \operatorname{CT}(\mathcal B \mathcal L^{p-1})$ with the Laurent series
+\[
+  \mathcal L = \frac{\Psi}{a^2 c^3 d^4 \prod_{i,j} y_{ij} r_{ij}}, \qquad \mathcal B = \frac{a c d^2\, \Theta}{\prod_{i,j} y_{ij}} ,
+\]
+neither of which depends on $p$. The question whether $c_p \ne 0$ is thus the question whether $p \nmid T_{p-1}$ for the single integer sequence $(T_n)$.
+
+\subsection{Beyond four blocks}\label{subsec:beyond}
+
+For even $d \ge 6$ the first residue of the block reduction vanishes (Corollary~\ref{cor:2kp}), and the first digit that might be nonzero
+is that of $D_{dp}/p^{e_d + 1}$. Among the even orders up to $400$ that were open (Section~\ref{subsec:background}), $124 = 4 \cdot 31$ is settled
+here. For $208 = 16 \cdot 13$ and $220 = 20 \cdot 11$ the condition $p > d + 1$ fails for every factorisation. For $304 = 16 \cdot 19$
+Corollary~\ref{cor:2kp} gives $19^{168} \mid D_{304}$, and for $328 = 8 \cdot 41$ it gives $41^{52} \mid D_{328}$; the residues of
+$D_{304}/19^{168}$ and $D_{328}/41^{52}$ modulo the prime are the first digits that the present reduction does not determine. At $d = 4$,
+Theorem~\ref{thm:kernel-functional} shows that for $c_p = 0$, as at $p = 7$ and $p = 17$, the phase functional vanishes on the whole
+lowering kernel $\mathcal K_4$; a description of the next digit through the same functional would therefore need forms outside the kernel. 
+This raises the following questions: which terms survive the weight cancellation for $d \ge 6$; whether the next digit can be expressed through
+the lowering kernel and the first weighted coefficients, as the first one at $d = 4$; and whether the first possibly nonzero digit has a
+uniform description for all even $d$.
+
+\subsection{Open problems}\label{subsec:open}
+
+The hypothesis $p \ge 7$ cannot be dropped in the proof. At $p = 5$ the only profile with border $20$ and all entries less than $5$ is the
+constant profile $4 \cdot \mathbf 1$, so Corollary~\ref{cor:support-sums} gives $h_{20}(4 \cdot \mathbf 1) = \varepsilon_4 \equiv 4 \pmod 5$, and the
+conclusion of Lemma~\ref{lem:four-J} fails.
+Theorem~\ref{thm:main} reduces the order $4p$ to a single residue, but it does not decide every order by itself: $c_p$ vanishes at
+$p = 7$ and $p = 17$. At these primes it only gives $p^{18} \mid D_{4p}$, and a nonvanishing result would need the next $p$-adic digit.
+Both orders, $28$ and $68$, are covered by earlier results. The two zeros are of different kinds. At $p = 7$ both affine classes of
+\eqref{eq:cp-classes} have $\mathcal C(B) = 0$. At $p = 17$ ten of the eleven class values are nonzero, and the zero comes from cancellation in the
+weighted sum, which is $1530 = 90 \cdot 17$. I do not know whether $c_p$ vanishes for infinitely many primes; the eight values of
+Theorem~\ref{thm:values} are too few to suggest a law.
+
+For the orders $2p$ the analogous residue is the Wolstenholme quotient, $D_{2p}/p^6 \equiv 5 W_p$ \cite{AT2p}, a quantity of classical
+number theory with a closed form. For $4p$ no such interpretation is known. Proposition~\ref{prop:universal} replaces the definition
+\eqref{eq:cp} by the single integer sequence $T_n$, which does not depend on $p$, and \eqref{eq:derivative-free} gives a form without
+derivatives; the evaluation of Proposition~\ref{prop:blocks} costs about $p^{14}$ operations. None of these establishes nonvanishing for infinitely many primes, and three problems remain open:
+\begin{enumerate}[label=(\arabic*)]
+\item to evaluate $T_{p-1}$ modulo $p$ in terms of classical arithmetic quantities;
+\item to describe the primes $p$ with $p \mid T_{p-1}$, that is with $c_p = 0$;
+\item to determine the next $p$-adic digit of $D_{4p}$ when $c_p = 0$.
+\end{enumerate}
+The first order $4p$ not covered by the results cited in Section~\ref{sec:introduction} is $428 = 4 \cdot 107$.

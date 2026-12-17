@@ -1,0 +1,37 @@
+% Figure: structure of the proof.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, text width=3.0cm, minimum height=1.05cm, inner sep=3pt, fill=blue!6},
+  main/.style={box, fill=orange!15},
+  cons/.style={box, fill=green!8, dashed},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!65},
+  carr/.style={arr, dashed}]
+  \node[box] (in4) at (3.7,2.3) {norm reduction, alternating formula, nilpotent series\\ Props.~\ref{prop:norm}, \ref{prop:alternating}, Lemma~\ref{lem:invariance}};
+  \node[box] (t49) at (7.4,2.3) {product formula, index moments\\ $H_{dp} = \varepsilon_d \prod_i P_{ib}(A)$\\ Thm.~\ref{thm:product}, Cor.~\ref{cor:index-moments}};
+  \node[cons] (shp) at (11.1,2.3) {sharp bound, support sums\\ Thm.~\ref{thm:sharp}, Cor.~\ref{cor:support-sums}};
+  \node[box] (c23) at (0,0) {content $p^{10}$, group rings\\ Prop.~\ref{prop:content}, \ref{prop:group-ring}};
+  \node[box] (t31) at (3.7,0) {double star, phases\\ $p^{e_d} \mid D_{dp}$\\ Theorem~\ref{thm:double-star}};
+  \node[box] (t56) at (7.4,0) {derivation, trivial seeds\\ $\mathcal F_G$ constant on $\mathcal K_4$\\ Prop.~\ref{prop:independent}, Lemma~\ref{lem:trivial-seeds}};
+  \node[cons] (kp) at (11.1,0) {$p^{2k^2+5k} \mid D_{2kp}$, $k \ge 3$\\ Corollary~\ref{cor:2kp}};
+  \node[box] (t12) at (0,-2.3) {values of $c_p$, $7 \le p \le 31$\\ Theorem~\ref{thm:values}};
+  \node[main] (c13) at (3.7,-2.3) {AT at order $124$\\ Corollary~\ref{cor:124}};
+  \node[main] (t11) at (7.4,-2.3) {$D_{4p}/p^{17} \equiv 864\, c_p$\\ Theorem~\ref{thm:main}};
+  \node[box] (t65) at (11.1,-2.3) {phase functional\\ $\mathcal F_G = c_p\, L(G)$\\ Theorem~\ref{thm:kernel-functional}};
+  \node[box] (p72) at (0,-4.6) {row pairs, computation\\ Prop.~\ref{prop:blocks}};
+  \node[cons] (p81) at (7.4,-4.6) {$c_p \equiv -T_{p-1}/45$\\ Prop.~\ref{prop:universal}};
+  \node[box] (l66) at (11.1,-4.6) {$\mathcal A^2 = 0$, four colours, weight $9(p-1)$\\ Lemma~\ref{lem:square-zero}, Props.~\ref{prop:Q-coefficients}, \ref{prop:weight-9b}};
+  \draw[arr] (in4) -- (t49);
+  \draw[carr] (t49) -- (shp);
+  \draw[arr] (t49.south west) -- (t31.north east);
+  \draw[arr] (t49) -- (t56);
+  \draw[arr] (c23) -- (t31);
+  \draw[arr] (t31) -- (t56);
+  \draw[carr] (t49.south east) -- (kp.north west);
+  \draw[arr] (t56.south east) -- (t65.north west);
+  \draw[arr] (l66) -- (t65);
+  \draw[arr] (t65) -- (t11);
+  \draw[arr] (t11) -- (c13);
+  \draw[arr] (t12) -- (c13);
+  \draw[arr] (p72) -- (t12);
+  \draw[carr] (t65.south west) -- (p81.north east);
+\end{tikzpicture}

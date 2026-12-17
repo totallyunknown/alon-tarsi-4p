@@ -1,0 +1,37 @@
+% Figure: block decomposition of Section 3 (lower block, rotations, spanning tree of K_{3,4}).
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=1.8mm]}]
+  % left panel: matrix of order 4p in blocks of size p
+  \def\s{0.95}
+  \foreach \i in {1,2,3} \foreach \j in {1,2,3,4}
+    \draw[black!60, fill=blue!6] ({(\j-1)*\s},{-(\i-1)*\s}) rectangle ++(\s,-\s);
+  \foreach \i in {1,2,3} \foreach \j in {1,2,3,4} {
+    \pgfmathtruncatemacro{\jj}{\j-1}
+    \node at ({(\j-0.5)*\s},{-(\i-0.5)*\s}) {$X_{\i\jj}$};
+  }
+  \draw[black!60, fill=orange!15] (0,{-3*\s}) rectangle ({4*\s},{-4*\s});
+  \node at ({2*\s},{-3.5*\s}) {lower block $Y$};
+  \foreach \i in {1,2,3} {
+    \coordinate (c) at (-0.42,{-(\i-0.5)*\s});
+    \draw[->, thick, black!65] ($(c)+(60:0.26)$) arc[start angle=60, end angle=300, radius=0.26];
+    \node[left] at ($(c)+(-0.24,0)$) {$r_\i$};
+  }
+  \foreach \j in {1,2,3,4} {
+    \coordinate (c) at ({(\j-0.5)*\s},0.34);
+    \draw[->, thick, black!65] ($(c)+(150:0.26)$) arc[start angle=150, end angle=30, radius=0.26];
+    \pgfmathtruncatemacro{\jj}{\j-1}
+    \node[above] at ($(c)+(0,0.22)$) {$s_{\jj}$};
+  }
+  \draw[decorate, decoration={brace, amplitude=4pt}] ({4*\s+0.12},0) -- ({4*\s+0.12},{-3*\s})
+    node[midway, right=6pt, align=left] {$3p$ rows: rotations\\ $\Gamma = (\Z/p)^7$, factor $p^6$};
+  \draw[decorate, decoration={brace, amplitude=4pt}] ({4*\s+0.12},{-3*\s-0.03}) -- ({4*\s+0.12},{-4*\s})
+    node[midway, right=6pt, align=left] {$p$ rows: factor $p^{11}$};
+  % right panel: K_{3,4} with the spanning tree
+  \begin{scope}[xshift=8.6cm, yshift=-0.35cm]
+    \foreach \i in {1,2,3} \node[circle, draw=black!60, fill=blue!6, inner sep=1.5pt, minimum size=5mm] (R\i) at (0,{-(\i-1)*1.0-0.5}) {$\i$};
+    \foreach \j in {0,1,2,3} \node[circle, draw=black!60, fill=orange!15, inner sep=1.5pt, minimum size=5mm] (C\j) at (2.6,{-\j*1.0}) {$\j$};
+    \foreach \i/\j in {2/1,2/2,2/3,3/1,3/2,3/3} \draw[dashed, black!45] (R\i) -- (C\j);
+    \foreach \i/\j in {1/0,2/0,3/0,1/1,1/2,1/3} \draw[very thick, black!75] (R\i) -- (C\j);
+    \node[above] at (0,0.05) {row blocks};
+    \node[above] at (2.6,0.3) {column blocks};
+  \end{scope}
+\end{tikzpicture}

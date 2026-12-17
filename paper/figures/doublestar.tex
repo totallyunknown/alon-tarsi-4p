@@ -1,0 +1,17 @@
+% Figure: the double star of Section 5.1.
+\begin{tikzpicture}[font=\footnotesize]
+  \def\s{0.8}
+  \foreach \i in {0,1,2,3} \foreach \j in {0,1,2,3} {
+    \pgfmathsetmacro{\t}{(\i==0 || \j==0) ? 1 : 0}
+    \ifdim\t pt>0.5pt
+      \draw[black!60, fill=orange!20] ({\j*\s},{-\i*\s}) rectangle ++(\s,-\s);
+    \else
+      \draw[black!60, fill=blue!6] ({\j*\s},{-\i*\s}) rectangle ++(\s,-\s);
+      \node at ({(\j+0.5)*\s},{-(\i+0.5)*\s}) {$r_{\i\j}$};
+    \fi
+  }
+  \foreach \i in {0,1,2,3} \node[left] at (0,{-(\i+0.5)*\s}) {$\i$};
+  \foreach \j in {0,1,2,3} \node[above] at ({(\j+0.5)*\s},0) {$\j$};
+  \node[right, align=left] at ({4*\s+0.3},{-0.5*\s}) {$\mathsf T$: row $0$ and column $0$};
+  \node[right, align=left] at ({4*\s+0.3},{-2.5*\s}) {$\mathsf U = \{1,2,3\}^2$:\\ nine free phases};
+\end{tikzpicture}

@@ -1,0 +1,322 @@
+\section{The four-colour sum and the phase functional}\label{sec:colours}
+
+This section evaluates the phase functional of Section~\ref{sec:factorisation} on the whole lowering kernel $\mathcal K_4$. At the trivial
+seeds the forms of weight $9b$ expand into the four-colour sum \eqref{eq:cp}, and the derivation of Section~\ref{subsec:derivation} then
+determines the value on the top form (Theorem~\ref{thm:kernel-functional}); Theorem~\ref{thm:main} follows. The proof needs that the residue
+weight has square zero (Lemma~\ref{lem:square-zero}). The last subsection collects the symmetries of
+the colour sum that the computation of Section~\ref{sec:computation} uses, its description by ranks and its equidistribution.
+
+Throughout this section $p \ge 7$ is a prime, and $a(M)$, $V$, $A$ and $\mathcal C$ are as in Section~\ref{subsec:results}.
+
+\subsection{The square of the residue weight}\label{subsec:square}
+
+The colour sum rests on one extra factor $p$ in the coefficients of $\det_3(X)^{2p}$.
+
+\begin{lemma}\label{lem:square-zero}
+For every $S \in V$,
+\[
+  \sum_{W \in V} A(W)\, A(S - W) = 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Identify $V$ with $\F_p^9$ through the nine entries outside the last row and column, and consider the group algebra
+$\F_p[V] = \F_p[Y_1, \dots, Y_9]/(Y_1^p - 1, \dots, Y_9^p - 1)$ and the element $\mathcal A = \sum_{W} A(W)\, Y^W$. The
+lemma states $\mathcal A^2 = 0$.
+
+In the $4 \times 4$ determinant set the seven entries of the last row and column equal to $1$ and the other nine equal to
+$Y_1, \dots, Y_9$, in the integral group ring $\Z[V]$. A monomial $Y^M$ becomes $Y^W$ with $W = M \bmod p$, so $\mathcal A$ is the reduction
+modulo $p$ of the specialised polynomial $\Xi_p$ of Section~\ref{subsec:results}. The matrix $Y^{[p]}$ specialises to the all-ones matrix,
+whose determinant vanishes. Hence $\det(Y)^p$ specialises to an element of $p\, \Z[V]$, and $\mathcal A$ is the reduction of $\det(Y)^p/p$ after
+this specialisation. By the Schur complement at the corner,
+the specialised determinant is $\det_3(X)$ with the $3 \times 3$ matrix $X = (Y_{kl} - 1)$.
+
+By Proposition~\ref{prop:group-ring} for the $3 \times 3$ matrix $X$ in the integral group ring, with $B_3(p) = 1$ and
+$B_3(2p) = 2 + 1 + 0 = 3$, $\det_3(X)^p \in p\, \Z[V]$ and $\det_3(X)^{2p} \in p^3\, \Z[V]$. Hence $\mathcal A^2$ is the reduction of
+$\det_3(X)^{2p}/p^2$, which is divisible by $p$.
+\end{proof}
+
+In the same way, Proposition~\ref{prop:group-ring} gives $(\det_n(X)^p/p)^k \in p^{\binom k2}\, \Z[\Gamma]$ for $n \ge k$ and $k < p$,
+because $B_n(kp) = \binom{k+1}{2}$; so the residue weight of a determinant of any size $n \ge 3$ has square zero.
+
+
+
+\subsection{From the trivial seeds to the colour sum}\label{subsec:colour-formula}
+
+Throughout, $Y$, $\mathsf T$, $\mathsf U$, $E$, $f$, $X_j$ and $\mathcal R$ are as in Section~\ref{subsec:descent}, and the phases $r_e$ are
+computed modulo their $p$-th powers; this does not affect $\mathcal R$, which asks for the exponent $b$.
+
+\subsubsection*{Step 1: the neutral element}
+
+Let $\mathfrak A = \F_p[Y_e]/(Y_e^p - 1)$ be the group algebra of $(\Z/p)^{16}$, with the coefficient $\tau = \tau_\emptyset$ at the neutral element. In
+$\mathfrak A$ the constant coefficient $X_0 = \det Y$ has $X_0^p = \det(Y_e^p) = 0$, and the other $X_j$ contain phases; so multiples
+of the $X_j^p$ vanish, and $G(X)$ does not depend on the representative of a form $G$.
+
+\begin{lemma}\label{lem:extraction}
+For $S \subset \mathsf T$ let $\tau_S$ be the coefficient at the neutral element in the group algebra of the variables $Y_e$, $e \notin S$,
+after setting $Y_e = 0$ for $e \in S$. Let $\Phi$ be a polynomial in the sixteen $Y_e$ whose monomials have all row and column degrees $4p$
+and contain every $Y_e$ with $e \in \mathsf U$. Then
+\[
+  \Bigl[\prod_e Y_e^p\Bigr] \Phi = \sum_{S \subset \mathsf T} (-1)^{|S|}\, \tau_S(\Phi) ,
+\]
+and $(\det Y)^p = 0$ in each of the rings of the $\tau_S$. In particular two such polynomials that differ by a multiple of $(\det Y)^p$
+have the same coefficient of $\prod_e Y_e^p$.
+\end{lemma}
+
+\begin{proof}
+A monomial with all exponents divisible by $p$ and all sixteen exponents positive has all row sums $4p$, so it is $\prod_e Y_e^p$. A
+monomial of $\Phi$ with all exponents divisible by $p$ can have exponent zero only on positions of $\mathsf T$, and inclusion and exclusion
+over this set of positions gives the formula. In the ring of $\tau_S$ one has $(\det Y)^p = \det(Y_e^p) = \det(\mathbf J - \mathbf 1_S)$,
+where $\mathbf J$ is the all-ones matrix and $\mathbf 1_S$ the indicator of $S$. Since $S$ lies in row $0$ and column $0$, the rows
+$1, 2, 3$ of this matrix lie in the span of $(1,1,1,1)$ and $(1,0,0,0)$, so the determinant vanishes.
+\end{proof}
+
+\begin{lemma}\label{lem:neutral}
+For every $G \in \mathcal K_4$ of weight $9b$, $[\prod_e Y_e^p]\, \mathcal R\, G^{\mathrm M}(X) = \tau\, \mathcal R\, G(X)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Change of the double star.} Let $\mathfrak C$ be a quotient of the polynomial ring in which $(\det Y)^p = 0$, and let $\mathsf T'$ be
+another double star, a row and a column. Making the phases vanish on $\mathsf T'$ amounts to adding row and column phases, which
+multiplies $f(t)$, modulo $t^p$, by $E(\theta t)$ with a linear form $\theta$ in the phases, $\theta^p = 0$. Since
+$\frac{d}{dt} E(\theta t) = \theta E(\theta t) + \theta^p t^b$ and $E(\theta t)^p = 1$, one has
+$\mathcal N(fE) = \mathcal N(f) E^p + \theta f^p E^p = \mathcal N(f)$ for $\mathcal N(g) = g^b g'$, because the coefficients of $f$ have vanishing
+$p$-th powers in $\mathfrak C$. Hence every $\mathcal P_l(f)$ is unchanged by Lemma~\ref{lem:invariance}(c), and so is
+$G(X)$, a combination of the $\mathcal P_l$ by Theorem~\ref{thm:basis}. The change of the nine free phases is linear and
+invertible and multiplies the top coefficient by the $b$-th power of its determinant, that is by $1$. Hence $\mathcal R\, G(X)$ computed with
+$\mathsf T$ equals the analogous expression computed with $\mathsf T'$, in $\mathfrak C$.
+
+\emph{Inclusion and exclusion.} A positive degree in $r_e$ requires the variable $Y_e$, so $\Phi = \mathcal R\, G^{\mathrm M}(X)$ satisfies the
+hypothesis of Lemma~\ref{lem:extraction}, and $[\prod_e Y_e^p]\, \Phi = \sum_S (-1)^{|S|} \tau_S(\Phi)$. In the ring of $\tau_S$ the
+$X_j$ have vanishing $p$-th powers, so the representative does not matter, and the change of the double star is available. If $S$ contains
+a position $e$, choose a double star $\mathsf T'$ that avoids $e$. With $\mathsf T'$ the phase at $e$ is free, but it occurs only together
+with $Y_e = 0$, so its extraction gives zero. Hence only $S = \emptyset$ remains.
+\end{proof}
+
+\subsubsection*{Step 2: four colours}
+
+From now on work in $\mathfrak A$, with the phases as before. By Lemma~\ref{lem:invariance}(c), applied to the ideal generated by the
+coefficients of $f$, the series $f$ may replace the moment series in the forms $\mathcal P_l$, since $f(t) \equiv \sum_j X_j t^j/j! \pmod{t^p}$.
+Let $V_e = Y_e E(t r_e)$ and $\mathcal F(t) = \Xi_p(V(t))$. Since the phases have vanishing $p$-th powers, $E(t r_e)^k = E(k t r_e)$, so
+$V^M = Y^W \prod_{e \in \mathsf U} E(t W_e r_e)$ with $W = M \bmod p$, and
+\[
+  \mathcal F(t) = \sum_{W \in V} A(W)\, Y^W \prod_{e \in \mathsf U} E(t W_e r_e) .
+\]
+Over the integers $\partial_{Y_e} \Xi_p = \det(Y)^{p-1} C_e(Y) - Y_e^{p-1} C_e(Y^{[p]})$, where $C_e$ is the cofactor at $e$. In $\mathfrak A$ the
+matrix $V(t)^{[p]}$ has all entries $1$, since $Y_e^p = 1$ and $E(t r_e)^p = 1$, and the cofactors of the all-ones $4 \times 4$ matrix vanish.
+The chain rule therefore gives
+\[
+  \mathcal F'(t) = \det(V)^b\, \frac{d}{dt} \det V = f(t)^b f'(t) .
+\]
+
+By Lemma~\ref{lem:square-zero}, $\mathcal F(t)^2 = 0$, because $Y_e \mapsto Y_e E(t r_e)$ is a homomorphism of the group algebra. Hence
+$\mathcal F \mathcal F' = 0$. By Lemma~\ref{lem:invariance}(a), $(v - w)^p$ divides $\mathcal F'(v) \mathcal F'(w)$; differentiating $j - 2$
+times in $w$ and setting $w = v$ gives $\mathcal F' \mathcal F^{(j-1)} = 0$ for $2 \le j < p$, and then $\mathcal F \mathcal F^{(j)} = 0$
+follows inductively from the derivative of $\mathcal F \mathcal F^{(j-1)} = 0$. The Taylor expansion of $\mathcal F(w)$ at $v$ up to
+degree $p - 1$, with the Hasse derivatives $\mathcal F^{(j)}/j!$, shows that $(v - w)^p$ divides $\mathcal F(v) \mathcal F(w)$, and as in
+Lemma~\ref{lem:invariance}(a) $\Delta(u)^p$ divides $\prod_{i=0}^3 \mathcal F(u_i)$, coefficientwise in the phases. In the product, $\tau$
+forces $\sum_i W_i = 0$, and the extraction of $r_e^b$ from $\prod_i E(u_i W_{i,e} r_e)$ gives $(\sum_i u_i W_{i,e})^b/b!$. With
+$(1/b!)^9 \equiv -1$,
+\begin{equation}\label{eq:Q-colours}
+  \tau\, \mathcal R \prod_{i=0}^3 \mathcal F(u_i) = - \sum_{\substack{W_0, \dots, W_3 \in V \\ \sum_i W_i = 0}} \prod_i A(W_i)
+  \prod_{e \in \mathsf U} \Bigl(\sum_i u_i W_{i,e}\Bigr)^b = \Delta(u)^p\, Q(u)
+\end{equation}
+with a polynomial $Q$ that is homogeneous of degree $9b - 6p = 3p - 9$, alternating, because the sum is symmetric in $u$, and
+translation invariant, because $\sum_i W_i = 0$.
+
+\begin{lemma}\label{lem:colour-sum}
+$c_p = \sum_{a, c, d \in \F_p} \Delta(0, a, c, d)\, Q(0, a, c, d)$.
+\end{lemma}
+
+\begin{proof}
+For field values, $1 - x^b$ is $1$ at $x = 0$ and $0$ elsewhere. Hence $\mathcal C(u) = \sum_{S \subset \mathsf U} (-1)^{|S|} C_S(u)$ with
+$C_S(u) = \sum \prod_i A(W_i) \prod_{e \in S} (\sum_i u_i W_{i,e})^b$, the sum over $W_0, \dots, W_3 \in V$ with $\sum_i W_i = 0$. By
+\eqref{eq:Q-colours}, $(-1)^9 C_{\mathsf U} = \Delta^p Q$. For $S \ne \mathsf U$, $C_S$ is a multiple of the coefficient of
+$\prod_{e \in S} r_e^b \prod_{e \notin S} r_e^0$ in $\tau \prod_i \mathcal F(u_i)$, so $C_S = \Delta^p Q_S$ with $Q_S$ of degree $|S| b - 6p$.
+At the points $u = (0, a, c, d) \in \F_p^4$ one has $\Delta^p = \Delta$, and $\Delta Q_S$ has degree at most $8b - 6p + 6 < 3b$. A
+monomial with nonzero sum over $\F_p^3$ needs a positive exponent divisible by $b$ in each variable, so $\sum_{a,c,d} C_S(0, a, c, d) = 0$ for
+$S \ne \mathsf U$, and $c_p = \sum_{a,c,d} \mathcal C(0, a, c, d) = \sum_{a,c,d} \Delta Q (0, a, c, d)$.
+\end{proof}
+
+\subsubsection*{Step 3: the coefficients of the quotient}
+
+The colour sum determines every coefficient of $Q$ below the $p$-th powers.
+
+\begin{proposition}\label{prop:Q-coefficients}
+For every exponent vector $e = (e_0, \dots, e_3)$ with $0 \le e_i < p$ and $\sum_i e_i = 3b - 6$,
+\[
+  [u_0^{e_0} u_1^{e_1} u_2^{e_2} u_3^{e_3}]\, Q = -\frac{c_p}{288}\, \Delta(e), \qquad \Delta(e) = \prod_{i<j} (e_j - e_i) .
+\]
+In particular $c_p = 0$ if and only if $Q \equiv 0$ modulo $(u_0^p, \dots, u_3^p)$.
+\end{proposition}
+
+\begin{proof}
+Put $a_i = b - e_i$, so that $\sum_i a_i = b + 6$. Since $Q$ is alternating,
+\[
+  [u^e]\, Q = \frac1{24}\, [u_0^b \cdots u_3^b]\, Q(u) \det(u_i^{a_j}) ;
+\]
+both sides vanish if two $e_i$ coincide. Change the coordinates by
+$u_0 = t$ and $u_i = t + x_i$ for $i = 1, 2, 3$, put $x_0 = 0$, and use Lemma~\ref{lem:top}, with determinant $1$. By translation invariance
+$Q(u) = Q(0, x_1, x_2, x_3)$, so only $[t^b] \det((t + x_i)^{a_j})$ is needed. Before setting $x_0 = 0$ it is alternating in $x_0, \dots, x_3$ of degree $6$, hence
+a multiple of $\Delta(x_0, \dots, x_3)$, and expanding $(t + x_i)^{a_j}$ binomially gives
+\[
+  [t^b] \det\bigl((t + x_i)^{a_j}\bigr) = \det_{0 \le k \le 3,\ j} \binom{a_j}{k}\, \Delta(0, x_1, x_2, x_3)
+  = \frac{\Delta(a)}{0!\, 1!\, 2!\, 3!}\, \Delta(0, x_1, x_2, x_3) ,
+\]
+with $\Delta(a) = \Delta(e)$. By Lemma~\ref{lem:colour-sum}, $c_p = \sum_{x \in \F_p^3} \Delta Q(0, x)$, a polynomial of degree $3b$, so
+$[x_1^b x_2^b x_3^b]\, \Delta Q(0, x) = -c_p$. Together $[u^e]\, Q = \frac{1}{24} \cdot \frac{\Delta(e)}{12} \cdot (-c_p)$.
+\end{proof}
+
+For $e = (0, b-1, b-2, b-3)$ one has $\Delta(e) \equiv 48$, and Proposition~\ref{prop:Q-coefficients} gives a formula without derivatives,
+\begin{equation}\label{eq:derivative-free}
+  c_p = -6\, [a^{b-1} c^{b-2} d^{b-3}]\, Q(0, a, c, d) = -6\, [a^{2b} c^{3b} d^{4b}]\; \tau\, \mathcal R\, \mathcal F(0)\, \mathcal F(a)\, \mathcal F(c)\,
+  \mathcal F(d) ,
+\end{equation}
+where for the second form only the diagonal term $a^p c^{2p} d^{3p}$ of $\Delta(0, a, c, d)^p$ reaches the exponents $(2b, 3b, 4b)$.
+
+\begin{proposition}\label{prop:weight-9b}
+Let $l = (l_1, \dots, l_4)$ with $1 \le l_i \le b$ and $\sum_i l_i = b + 10$, so that $\mathcal P_l(A)$ has weight $9b$. Then
+\begin{equation}\label{eq:weight-9b}
+  \tau \mathcal R\, \mathcal P_l(X) = -\frac{\Delta(l)}{288}\, c_p, \qquad \mathcal F_{\mathcal P_l} = \frac{\Delta(l)}{288}\, c_p .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:invariance}(b) and $f^b f' = \mathcal F'$, $(\prod_i l_i)\, \mathcal P_l(f) = [u^{b\mathbf 1 - l}] \prod_i \partial_i \mathcal F(u_i)/
+\Delta(u)^p$ with $\partial_i = \partial/\partial u_i$. Since $\partial_i \Delta(u)^p = 0$, applying $\tau \mathcal R$ and \eqref{eq:Q-colours} gives
+$(\prod_i l_i)\, \tau \mathcal R\, \mathcal P_l = [u^{b\mathbf 1 - l}]\, \partial_0 \cdots \partial_3 Q = \prod_i (p - l_i)\, [u^{p\mathbf 1 - l}]\, Q$, and
+$\prod_i (p - l_i) \equiv \prod_i l_i$. Proposition~\ref{prop:Q-coefficients} and $\Delta(p\mathbf 1 - l) = \Delta(l)$ give the first formula. By
+Proposition~\ref{prop:independent}, Lemma~\ref{lem:trivial-seeds} and Lemma~\ref{lem:neutral},
+$\mathcal F_{\mathcal P_l} = \mathcal F_{\mathcal P_l}((\delta_0)) = -\tau \mathcal R\, \mathcal P_l(X)$, which gives the second.
+\end{proof}
+
+\subsection{The phase functional on the lowering kernel}\label{subsec:kernel-functional}
+
+The derivation of Section~\ref{subsec:derivation} transports the values of weight $9b$ to the top form $\Pi = \mathcal P_{(1,2,3,4)}(A)$, through the
+projection onto the index moment $0$ of Section~\ref{subsec:sharp}.
+
+\begin{theorem}\label{thm:kernel-functional}
+Let $\pi_0 = 1 - (R + T)^b$ and $L(G) = [X_0^4 X_1^b X_2^b X_3^b X_4^b]\, \pi_0 G$, the coefficient taken in the moments. For every
+$G \in \mathcal K_4$ and every set $S \subset \F_p$ with five elements,
+\[
+  \mathcal F_G = c_p\, L(G) = \frac{c_p}{24} \sum_{\substack{\operatorname{supp} m = S \\ \mu(m) = 0}} m!\, [x^m]\, G ,
+\]
+the sum over the profiles with border $4p$ and all entries less than $p$. On the basis of Theorem~\ref{thm:basis}, $\mathcal F_{\mathcal P_l}$ is
+$-\frac38 c_p$ for $l = (1,2,3,4)$, $\frac{\Delta(l)}{288} c_p$ for $\sum_i l_i = b + 10$, and $0$ otherwise.
+\end{theorem}
+
+\begin{proof}
+\emph{Invariance.} Let $G \in \mathcal K_4$. By Lemma~\ref{lem:stable}, $(R + T) G \in \mathcal K_4$, and by Lemma~\ref{lem:derivation} and
+Proposition~\ref{prop:independent}, $\mathcal F_{(R+T)G} = \mathcal E\, \mathcal F_G = 0$, since $\mathcal F_G$ is constant. Hence
+$\mathcal F_{(R+T)^b G} = 0$ and $\mathcal F_{\pi_0 G} = \mathcal F_G$. Since $\pi_0$ multiplies each monomial $x^m$ by $0$ or $1$, $\pi_0^2 = \pi_0$
+and $L(\pi_0 G) = L(G)$.
+
+\emph{The values of $L$.} A word in $R$ and $T$ of length $b$ with $t$ letters $T$ changes the weight by $(b - t) + t(1 - b) = b(1 - t)$. In the
+basis only $\Pi$ has weight $10b$, so by Corollary~\ref{cor:top-coefficient} $L(G)$ is $\frac1{24}$ times the coefficient of $\Pi$ in $\pi_0 G$.
+For $\sum_i l_i = b + 10$ the component of weight $10b$ of $\pi_0 \mathcal P_l$ is $-R^b \mathcal P_l = \frac{\Delta(l)}{12}\, \Pi$ by
+\eqref{eq:raising-power}, so $L(\mathcal P_l) = \Delta(l)/288$. For a basis form of weight $w < 10b$ with $w \ne 9b$, $\pi_0 \mathcal P_l$ has no
+component of weight $10b$, so $L(\mathcal P_l) = 0$. For $\Pi$ the proof of Corollary~\ref{cor:index-moments} with $a = 0$ gives
+$\pi_0 \Pi = -9\, \Pi + G'$ with $G' \in \mathcal K_4$ of weights below $10b$, so $L(\Pi) = -\frac38$.
+
+\emph{Comparison.} Let $\Theta = \mathcal F - c_p L$ on $\mathcal K_4$. By Proposition~\ref{prop:independent} and the values of $L$, $\Theta$ vanishes
+on the basis forms of weight different from $9b$ and $10b$, and by Proposition~\ref{prop:weight-9b} on those of weight $9b$. Hence
+$\Theta(G') = 0$, and by the invariance $\Theta(\Pi) = \Theta(\pi_0 \Pi) = -9\, \Theta(\Pi)$. Since $p \ge 7$, $10$ is a unit, so $\Theta(\Pi) = 0$
+and $\Theta = 0$. The second form follows as in the proof of Corollary~\ref{cor:support-sums}, with $r = d = 4$, since $\mathcal K_4$ has no
+weight above $10b$ and $\pi_0$ keeps exactly the monomials $x^m$ with $\mu(m) = 0$.
+\end{proof}
+
+In particular $c_p = 0$ implies $\mathcal F_G = 0$ for all $G \in \mathcal K_4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The divisibility is Proposition~\ref{prop:p17} for $d = 4$. By Proposition~\ref{prop:independent}, $D_{4p}/p^{17} \equiv -\mathcal F_H$. By
+Theorem~\ref{thm:product}, $H = 2304\, \Pi$, and by Theorem~\ref{thm:kernel-functional}, $\mathcal F_H = 2304 \cdot (-\frac38)\, c_p = -864\, c_p$.
+\end{proof}
+
+Equivalently, with the second form and Corollary~\ref{cor:index-moments}, $\mathcal F_H = \frac{c_p}{24} \cdot (-9 \cdot 2304)$: the constant
+$864 = \frac{2304}{4!} \bigl(\binom 52 - 1\bigr)$ comes from the projection onto the index moment $0$. The first form evaluates the functional on
+any element of the kernel without expanding it in the basis.
+
+\subsection{Affine classes, ranks and equidistribution}\label{subsec:collisions}
+
+In the sum $\mathcal C(u)$ the vector $u$ assigns a \emph{colour} $u_i \in \F_p$ to each of the four matrices $W_i$. By
+Lemma~\ref{lem:square-zero}, colourings in which two colours coincide contribute nothing.
+
+\begin{lemma}\label{lem:colour-symmetry}
+Let $u \in \F_p^4$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal C(u) = 0$ if two coordinates of $u$ are equal.
+\item $\mathcal C(\lambda u + \mu \mathbf 1) = \mathcal C(u)$ for $\lambda \in \F_p^\times$ and $\mu \in \F_p$, where $\mathbf 1 = (1,1,1,1)$, and
+$\mathcal C$ is invariant under permutations of the coordinates.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose $u_2 = u_3$; the other cases follow from (b). For fixed $W_0, W_1$ both conditions on $(W_2, W_3)$ depend only
+on $S = W_2 + W_3$, so the sum over $(W_2, W_3)$ with $W_2 + W_3 = S$ is $\sum_W A(W) A(S - W) = 0$ by
+Lemma~\ref{lem:square-zero}. (b) Since $\sum_i W_i = 0$, the condition $\sum_i u_i W_i = 0$ is unchanged when $u$ is replaced by
+$\lambda u + \mu \mathbf 1$. Permuting the coordinates of $u$ permutes the $W_i$.
+\end{proof}
+
+By Lemma~\ref{lem:colour-symmetry}, only $x \ne 0$ contributes to \eqref{eq:cp}; scaling by $x^{-1}$ and using
+$p - 1 \equiv -1$ gives
+\begin{equation}\label{eq:cp-normalised}
+  c_p = - \sum_{\substack{x, y \in \F_p \setminus \{0, 1\} \\ x \ne y}} \mathcal C(0, 1, x, y) .
+\end{equation}
+The ordered pairs $(x, y)$ can be grouped by the class of the set $B = \{0, 1, x, y\}$ under the affine group of
+$\F_p$. Since $4$ is a unit, every set has exactly one translate with sum zero. Two such \emph{centred} sets lie in the
+same class if and only if they differ by a scaling, and the affine maps that fix a centred set $B$ are the scalings
+$\lambda$ with $\lambda B = B$; let $h_B$ be their number. Since the affine group acts
+simply transitively on ordered pairs of distinct elements, a class of $4$-element sets yields $24/h_B$ ordered quadruples
+$(0, 1, x, y)$ of distinct elements. By Lemma~\ref{lem:colour-symmetry}(b),
+\begin{equation}\label{eq:cp-classes}
+  c_p = - \sum_{[B]} \frac{24}{h_B}\, \mathcal C(B),
+\end{equation}
+where $B$ runs over the centred representatives and $\mathcal C(B)$ is $\mathcal C(u)$ for any ordering $u$ of $B$.
+
+The sum also has a description by ranks. For a quadruple with $\sum_i W_i = 0$ the equation $a W_1 + c W_2 + d W_3 = 0$ has
+$p^{3 - \rho}$ solutions $(a, c, d)$, where $\rho$ is the rank of $W_1, W_2, W_3$, that is the dimension of the span of $W_0, \dots, W_3$.
+Exchanging the summations in \eqref{eq:cp} therefore gives
+\[
+  c_p = \sum_{\substack{W_0 + \cdots + W_3 = 0 \\ \dim \langle W_0, \dots, W_3 \rangle = 3}} \prod_{i=0}^3 A(W_i)
+  = - \sum_{\substack{W_0 + \cdots + W_3 = 0 \\ \dim \langle W_0, \dots, W_3 \rangle \le 2}} \prod_{i=0}^3 A(W_i) ,
+\]
+where the second form holds because $\sum_{W_0 + \cdots + W_3 = 0} \prod_i A(W_i)$ is the coefficient of the neutral element in $\mathcal A^4 = 0$, by Lemma~\ref{lem:square-zero}. So
+$c_p$ is the signed weight of the quadruples of residue classes with sum zero that span a space of the largest possible dimension.
+
+Finally, the colour sum does not change when the condition $\sum_i u_i W_i = 0$ is moved to another target.
+
+\begin{corollary}\label{cor:equidistribution}
+For $h, v \in V$ let $C_p(h, v) = \sum_{a,c,d \in \F_p} \sum \prod_i A(W_i)$, the inner sum over $W_0 + \cdots + W_3 = h$ and
+$a W_1 + c W_2 + d W_3 = v$. Then $C_p(h, v) = C_p(h, 0)$ for all $h, v$; in particular $C_p(0, v) = c_p$.
+\end{corollary}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:colour-sum}, with $L = \sum_i u_i W_i$ at $u = (0, a, c, d)$, write the condition as
+$\prod_{e \in \mathsf U} (1 - (L_e - v_e)^b)$ and expand. The coefficient of the group element $Y^h$ in $\prod_i \mathcal F(u_i)$, that is the sum over the $W_i$ with $\sum_i W_i = h$, is divisible
+by $\Delta(u)^p$ as well, in each of its components of fixed degree in the phases. Hence every term of degree $m < 9b$ in $u$ becomes $\Delta$ times a polynomial of degree $m - 6p$ at the points of
+$\F_p^4$, and its sum over $a, c, d$ vanishes as before. The only remaining term has degree $9b$ and does not involve $v$.
+\end{proof}
+
+Two consequences of the equidistribution are worth stating.
+
+\begin{corollary}\label{cor:independent-quadruples}
+In the notation of Corollary~\ref{cor:equidistribution}:
+\begin{enumerate}[label=(\alph*)]
+\item For every $h \in V$, $\sum \prod_i A(W_i) = 0$, the sum over the quadruples with $W_0 + \cdots + W_3 = h$ and
+$\dim \langle W_0, \dots, W_3 \rangle = 4$.
+\item Let $\pi: V \to V'$ be a linear map with nonzero kernel, and let $\pi_* A(W') = \sum_{\pi(W) = W'} A(W)$ on $V'$. Then the colour
+sum \eqref{eq:cp} formed on $V'$ with $\pi_* A$ in place of $A$ vanishes.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Exchanging the summations, $C_p(h, v)$ is the sum of $\prod_i A(W_i)$ times the number of $(a, c, d)$ with $a W_1 + c W_2 + d W_3 = v$,
+over the quadruples with $\sum_i W_i = h$. Modulo $p$ this number is $1$ for $v = 0$ if $W_1, W_2, W_3$ are independent, and for $v = h$ if
+moreover $h$ lies in their span; otherwise it is $0$. Since $h \in \langle W_1, W_2, W_3 \rangle$ if and only if
+$W_0 \in \langle W_1, W_2, W_3 \rangle$, the difference $C_p(h, 0) - C_p(h, h)$ is the sum in (a), and it vanishes by
+Corollary~\ref{cor:equidistribution}. (b) The colour sum on $V'$ is $\sum_{h, v \in \ker \pi} C_p(h, v) = |\ker \pi| \sum_{h \in \ker \pi} C_p(h, 0)$,
+and $|\ker \pi|$ is a positive power of $p$.
+\end{proof}
+
+By (b), the colour sum sees the whole residue weight: the same formula applied to the image of $A$ under a linear map with nonzero kernel
+gives zero.
